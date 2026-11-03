@@ -3,6 +3,8 @@ export interface Article {
     title: string;
     url: string;
     description?: string;
+    // Display order (ascending) in the Articles list. Lower = shown first.
+    order: number;
 }
 
 export interface Experience {

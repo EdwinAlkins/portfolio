@@ -194,11 +194,12 @@ const SCHEMA = {
     label: (a) => a.title || '(sans titre)',
     fields: [
       { key: 'id', type: 'readonly', label: 'id' },
+      { key: 'order', type: 'readonly', label: 'order', hint: 'recalculé par glisser-déposer dans la liste' },
       { key: 'title', type: 'text', label: 'title' },
       { key: 'url', type: 'text', label: 'url' },
       { key: 'description', type: 'textarea', label: 'description', rows: 3, omitIfEmpty: true },
     ],
-    blank: () => ({ id: 0, title: '', url: '', description: '' }),
+    blank: () => ({ id: 0, order: 0, title: '', url: '', description: '' }),
   },
   experiences: {
     label: (e) => `${e.title || '(sans titre)'} — ${e.company || ''}`,
@@ -215,6 +216,9 @@ const SCHEMA = {
     blank: () => ({ id: 0, title: '', company: '', companyUrl: '', startDate: '', endDate: '', description: '', technologies: '' }),
   },
 };
+
+// Collections dont l'ordre d'affichage est piloté par le champ `order`.
+const ORDERED = ['projects', 'articles'];
 
 const LINK_KEYS = ['github', 'demo', 'documentation', 'dockerhub', 'pypi', 'article', 'marketplace'];
 
@@ -282,7 +286,7 @@ function renderList() {
   ul.replaceChildren();
   items.forEach((item, i) => {
     const li = el('li', { className: i === sel ? 'sel' : '', draggable: true });
-    li.append(el('span', { className: 'num', textContent: tab === 'projects' ? `#${item.order}` : `#${item.id}` }));
+    li.append(el('span', { className: 'num', textContent: ORDERED.includes(tab) ? `#${item.order}` : `#${item.id}` }));
     li.append(el('span', { className: 'name', textContent: SCHEMA[tab].label(item) }));
     li.onclick = () => { sel = i; renderList(); renderForm(); };
     li.ondragstart = (e) => { dragFrom = i; e.dataTransfer.effectAllowed = 'move'; };
@@ -311,10 +315,10 @@ function renderList() {
   });
 }
 
-// `order` suit l'ordre de la liste (projects uniquement : les autres n'ont pas ce champ).
+// `order` suit l'ordre de la liste (collections de ORDERED uniquement).
 function renumber() {
-  if (tab !== 'projects') return;
-  db.projects.forEach((p, i) => { p.order = i + 1; });
+  if (!ORDERED.includes(tab)) return;
+  db[tab].forEach((it, i) => { it.order = i + 1; });
 }
 
 // ------------------------------------------------------------ formulaire (droite)
@@ -522,7 +526,7 @@ function validate() {
   };
   for (const coll of ['projects', 'articles', 'experiences']) dup(db[coll], 'id', coll);
   dup(db.projects, 'slug', 'projects');
-  dup(db.projects, 'order', 'projects');
+  for (const coll of ORDERED) dup(db[coll], 'order', coll);
 
   const expIds = new Set(db.experiences.map((e) => e.id));
   for (const p of db.projects) {
@@ -662,7 +666,7 @@ fetch('/api/db')
   .then((data) => {
     db = data;
     // La liste (et donc le fichier) suit l'ordre d'affichage du site.
-    db.projects.sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    for (const coll of ORDERED) db[coll].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
     $('#path').textContent = '— public/db.json';
     setStatus(`${db.projects.length} projets · ${db.articles.length} articles · ${db.experiences.length} expériences`);
     renderList();

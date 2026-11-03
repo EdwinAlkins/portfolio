@@ -2,9 +2,24 @@
   "articles": [
     {
       "id": 1,
+      "order": 1,
       "title": "Protobuf without protoc: the ultimate developer experience for Python",
       "url": "https://dev.to/edwinalkins/protobuf-without-protoc-the-ultimate-developer-experience-for-python-42b4",
       "description": "How to get a great Python developer experience with Protobuf, without dealing with protoc."
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "title": "gRPC in Python, the FastAPI way: models in, models out",
+      "url": "https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6",
+      "description": "Tutorial: a gRPC service from Pydantic models, its .proto, a typed client, tests, then the Rust transport."
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "title": "14\u00d7 faster gRPC in Python, with the handlers still in Python",
+      "url": "https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9",
+      "description": "How 226 \u00b5s became 13 \u00b5s: the bridge between tokio and asyncio, a deadline race I fixed twice, and why the last 40 % came from counting context switches."
     }
   ],
   "experiences": [
@@ -262,6 +277,39 @@
       "experienceId": 1
     },
     {
+      "id": 17,
+      "order": 7,
+      "title": "AI Coding Agent Harness",
+      "slug": "ai-coding-agent-harness",
+      "shortDescription": "A private plugin marketplace that gives the engineering team's AI coding agents (Claude Code, Codex, Cursor) shared, company-specific skills \u2014 so every assistant follows the same Python, architecture, CI/CD and documentation standards.",
+      "longDescription": "**AI Coding Agent Harness** is an internal toolkit that turns generic AI coding assistants into colleagues who know the house rules. Instead of each developer writing their own prompts, the team installs a shared set of **skills** \u2014 packaged instructions and reference material \u2014 that agents load automatically when the task calls for it.\n\nThe skills cover the team's day-to-day work: a **Python** expert layer with **FastAPI**, **SQLAlchemy** and **Alembic** patterns, an **architecture guardrail** that decides where new code belongs and makes sure every change ships with its contract, migration and tests, a **GitLab CI/CD** standard (unified stages, policies and components), a **MkDocs** documentation-as-code guide, and a skill that files well-formed **Linear** issues for any team. A guiding principle runs through all of them: the agent must never invent a package, command or layer it has not seen in the repository.\n\nThe marketplace ships to **Claude Code**, **OpenAI Codex** and **Cursor** from a single source of truth: a **Python** script generates each tool's catalog and manifests, enforced by a mandatory **pre-commit** hook and validated in **GitLab CI** alongside SAST and secret detection. The documentation is published automatically to the internal developer portal.",
+      "capsuleImage": "/portfolio/projects/ai-coding-agent-harness/clawd.svg",
+      "images": [
+        "/portfolio/projects/ai-coding-agent-harness/clawd.svg"
+      ],
+      "technologies": [
+        "python",
+        "claude-code",
+        "codex",
+        "cursor",
+        "fastapi",
+        "mkdocs",
+        "gitlab-ci",
+        "pre-commit"
+      ],
+      "tags": [
+        "AI",
+        "Developer Experience",
+        "LLM Agents",
+        "Tooling",
+        "Standards"
+      ],
+      "category": "Tool",
+      "releaseDate": "2026-10-19",
+      "status": "Production",
+      "experienceId": 1
+    },
+    {
       "id": 6,
       "order": 8,
       "title": "Clad\u00e8se",
@@ -359,81 +407,8 @@
       "experienceId": 5
     },
     {
-      "id": 9,
-      "order": 11,
-      "title": "protoruf",
-      "slug": "protoruf",
-      "shortDescription": "A high-performance Python library, written in Rust, for converting data between JSON and Protobuf \u2014 faster than Google's standard library and with no tedious setup.",
-      "longDescription": "**Protoruf** is a high-performance Python library for two-way conversion between JSON and Protobuf, written in Rust. It removes the tedious, error-prone setup that the usual Protobuf workflow demands: nothing to install or configure by hand, and no generated files to maintain. Developers can change their data structure and keep working instantly, without ever leaving their editor.\n\nKey points:\n - Fast JSON \u2194 Protobuf conversion thanks to Rust \u2014 up to 10 times faster than Google's standard `google.protobuf` library.\n - Native integration with Pydantic models, for automatic data validation with no extra code.\n - In-memory compilation of .proto files, with no external dependencies (no `protoc` to install).\n - Formatted JSON output and strict typing.\n\nIdeal for projects that need fast, structured and reliable data exchange. Freely available on PyPI with full documentation and a published article explaining the approach.",
-      "capsuleImage": "https://blog.postman.com/wp-content/uploads/2024/01/What-is-Protobuf.jpg",
-      "images": [
-        "https://edwinalkins.github.io/protoruf/assets/logo.png"
-      ],
-      "technologies": [
-        "python",
-        "rust",
-        "pyo3",
-        "maturin",
-        "protobuf",
-        "pydantic"
-      ],
-      "tags": [
-        "Open Source",
-        "Developer Experience",
-        "High Performance",
-        "Python",
-        "Rust",
-        "Protobuf"
-      ],
-      "category": "Library",
-      "releaseDate": "2026-04-09",
-      "status": "Production",
-      "links": {
-        "github": "https://github.com/EdwinAlkins/protoruf",
-        "documentation": "https://edwinalkins.github.io/protoruf",
-        "pypi": "https://pypi.org/project/protoruf",
-        "article": "https://dev.to/edwinalkins/protobuf-without-protoc-the-ultimate-developer-experience-for-python-42b4"
-      },
-      "experienceId": -1
-    },
-    {
-      "id": 10,
-      "order": 12,
-      "title": "Bot Analyste Quantitatif",
-      "slug": "bot-analyste-quantitatif",
-      "shortDescription": "Dashboard interactif d'analyse de march\u00e9 utilisant une convergence de mod\u00e8les quantitatifs (Machine Learning et statistiques) pour g\u00e9n\u00e9rer des opinions de march\u00e9 structur\u00e9es.",
-      "longDescription": "Ce projet personnel consiste en un dashboard interactif d'analyse de march\u00e9 construit avec Streamlit, combinant plusieurs mod\u00e8les quantitatifs pour g\u00e9n\u00e9rer des signaux de trading structur\u00e9s. L'application int\u00e8gre cinq mod\u00e8les distincts : XGBoost et Random Forest pour la classification directionnelle, ARIMA pour la pr\u00e9vision de prix, GARCH pour l'estimation de la volatilit\u00e9, et Prophet pour la d\u00e9tection de tendances et de cycles saisonniers.\n\nLe syst\u00e8me calcule plus de 100 features techniques incluant les indicateurs de tendance (SMA, EMA), de momentum (RSI, MACD, Stochastic), de volatilit\u00e9 (Bandes de Bollinger, ATR), et de volume (OBV, VWAP, MFI). Il d\u00e9tecte \u00e9galement des patterns de chandeliers japonais et int\u00e8gre des donn\u00e9es fondamentales via Yahoo Finance (ratios de valuation, profitabilit\u00e9, croissance).\n\nUn syst\u00e8me de d\u00e9cision par vote pond\u00e9r\u00e9 combine les pr\u00e9dictions des mod\u00e8les avec des poids optimis\u00e9s (XGBoost 25%, Random Forest 25%, ARIMA 20%, Prophet 30%), ajust\u00e9s par la pr\u00e9cision de chaque mod\u00e8le sur le jeu de test. La volatilit\u00e9 GARCH agit comme modificateur de conviction, r\u00e9duisant la confiance en cas de volatilit\u00e9 \u00e9lev\u00e9e.\n\nL'application propose une interface CLI compl\u00e8te pour l'automatisation avec des outils comme n8n ou Zapier, permettant la g\u00e9n\u00e9ration de rapports en JSON, Markdown ou texte. Le projet inclut \u00e9galement une architecture Docker pour le d\u00e9ploiement et des workflows n8n pr\u00eats \u00e0 l'emploi pour l'int\u00e9gration dans des pipelines d'automatisation.",
-      "capsuleImage": "https://storage.ghost.io/c/62/b4/62b4c760-ea29-4ca1-bfee-6ed6d992c5d0/content/images/2025/06/Cover-16-1.png",
-      "images": [],
-      "technologies": [
-        "python",
-        "xgboost",
-        "random forest",
-        "arima",
-        "garch",
-        "prophet",
-        "streamlit",
-        "yfinance"
-      ],
-      "tags": [
-        "Finance",
-        "Machine Learning",
-        "Data Science",
-        "Trading",
-        "Quantitative Analysis",
-        "Dashboard"
-      ],
-      "category": "Tool",
-      "releaseDate": "2026-04-09",
-      "status": "Production",
-      "links": {
-        "github": "https://github.com/EdwinAlkins/Bot-Analyste-Quantitatif"
-      },
-      "experienceId": -1
-    },
-    {
       "id": 15,
-      "order": 13,
+      "order": 11,
       "title": "FastAPI Hexagonal",
       "slug": "fastapi-hexagonal",
       "shortDescription": "A runnable reference for building FastAPI apps with hexagonal architecture and tactical DDD \u2014 architecture rules enforced by the build, three levels of tests, and a full path from Docker Compose to Kubernetes, with a 15-chapter course.",
@@ -473,18 +448,139 @@
       "experienceId": -1
     },
     {
-      "id": 16,
+      "id": 19,
+      "order": 12,
+      "title": "fastgrpc3",
+      "slug": "fastgrpc3",
+      "shortDescription": "A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14\u00d7 more calls per CPU core than grpc.aio.",
+      "longDescription": "**fastgrpc3** is a FastAPI-like gRPC framework for Python: services are plain `async` functions with Pydantic models, and the framework brings dependency injection, typed clients, rich errors, health checking, server reflection and interactive docs. Protobuf messages are encoded and decoded by [protoruf](https://github.com/EdwinAlkins/protoruf), a Rust library with an optimized codec that goes straight between protobuf bytes and Pydantic models \u2014 no `protoc`, no generated `_pb2` files.\n\nThe project comes with **fastgrpc3-transport**, a gRPC server transport written in Rust on tonic and tokio: HTTP/2, gRPC framing, TLS and flow control run in Rust, and the asyncio loop receives the calls by batches through a PyO3 bridge. Switching transport is one option (`fastgrpc3 run app:app --transport tonic`) \u2014 handlers, dependencies, middlewares and errors do not change, and the whole test suite runs on both transports.\n\nKey points:\n - Up to 14\u00d7 more calls per CPU core than the same app on `grpc.aio`: 62,000 calls/s on one core, 13 \u00b5s of CPU per call, p99 latency 8\u00d7 lower.\n - Optimized protobuf codec through protoruf: encoding 9\u00d7 faster than fastgrpc2 and 55\u00d7 faster than `google.protobuf` + Pydantic, validation included on decoding (or skipped for trusted data).\n - Two ways to write a contract: Pydantic models to `.proto` (field numbers pinned in a lock file, breaking changes caught in CI), or `.proto` files to generated models and typed clients that pass `mypy --strict`.\n - Full gRPC: the four kinds of call, deadlines and cancellation, metadata, standard `google.rpc` error details, TLS and mTLS, compression, health checking and reflection.\n - Production engineering on the Rust side: bounded queues and backpressure, admission control, graceful shutdown, profile-guided optimization, wheels for Linux, macOS and Windows.\n\nBoth packages are open source and published on PyPI.",
+      "capsuleImage": "https://raw.githubusercontent.com/EdwinAlkins/fastgrpc3/main/docs/assets/logo-with-text.png",
+      "images": [],
+      "technologies": [
+        "python",
+        "rust",
+        "grpc",
+        "tonic",
+        "tokio",
+        "pyo3",
+        "maturin",
+        "protobuf",
+        "pydantic",
+        "asyncio"
+      ],
+      "tags": [
+        "Open Source",
+        "High Performance",
+        "Developer Experience",
+        "Python",
+        "Rust",
+        "gRPC"
+      ],
+      "category": "Library",
+      "releaseDate": "2026-10-30",
+      "status": "Beta",
+      "links": {
+        "github": [
+          "https://github.com/EdwinAlkins/fastgrpc3",
+          "https://github.com/EdwinAlkins/fastgrpc3-transport"
+        ],
+        "pypi": [
+          "https://pypi.org/project/fastgrpc3",
+          "https://pypi.org/project/fastgrpc3-transport"
+        ],
+        "article": [
+          "https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6",
+          "https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9"
+        ]
+      },
+      "experienceId": -1
+    },
+    {
+      "id": 9,
+      "order": 13,
+      "title": "protoruf",
+      "slug": "protoruf",
+      "shortDescription": "A high-performance Python library, written in Rust, for converting data between JSON and Protobuf \u2014 faster than Google's standard library and with no tedious setup.",
+      "longDescription": "**Protoruf** is a high-performance Python library for two-way conversion between JSON and Protobuf, written in Rust. It removes the tedious, error-prone setup that the usual Protobuf workflow demands: nothing to install or configure by hand, and no generated files to maintain. Developers can change their data structure and keep working instantly, without ever leaving their editor.\n\nKey points:\n - Fast JSON \u2194 Protobuf conversion thanks to Rust \u2014 up to 10 times faster than Google's standard `google.protobuf` library.\n - Native integration with Pydantic models, for automatic data validation with no extra code.\n - In-memory compilation of .proto files, with no external dependencies (no `protoc` to install).\n - Formatted JSON output and strict typing.\n\nIdeal for projects that need fast, structured and reliable data exchange. Freely available on PyPI with full documentation and a published article explaining the approach.",
+      "capsuleImage": "https://blog.postman.com/wp-content/uploads/2024/01/What-is-Protobuf.jpg",
+      "images": [
+        "https://edwinalkins.github.io/protoruf/assets/logo.png"
+      ],
+      "technologies": [
+        "python",
+        "rust",
+        "pyo3",
+        "maturin",
+        "protobuf",
+        "pydantic"
+      ],
+      "tags": [
+        "Open Source",
+        "Developer Experience",
+        "High Performance",
+        "Python",
+        "Rust",
+        "Protobuf"
+      ],
+      "category": "Library",
+      "releaseDate": "2026-04-09",
+      "status": "Production",
+      "links": {
+        "github": "https://github.com/EdwinAlkins/protoruf",
+        "documentation": "https://edwinalkins.github.io/protoruf",
+        "pypi": "https://pypi.org/project/protoruf",
+        "article": "https://dev.to/edwinalkins/protobuf-without-protoc-the-ultimate-developer-experience-for-python-42b4"
+      },
+      "experienceId": -1
+    },
+    {
+      "id": 10,
       "order": 14,
+      "title": "Bot Analyste Quantitatif",
+      "slug": "bot-analyste-quantitatif",
+      "shortDescription": "Dashboard interactif d'analyse de march\u00e9 utilisant une convergence de mod\u00e8les quantitatifs (Machine Learning et statistiques) pour g\u00e9n\u00e9rer des opinions de march\u00e9 structur\u00e9es.",
+      "longDescription": "Ce projet personnel consiste en un dashboard interactif d'analyse de march\u00e9 construit avec Streamlit, combinant plusieurs mod\u00e8les quantitatifs pour g\u00e9n\u00e9rer des signaux de trading structur\u00e9s. L'application int\u00e8gre cinq mod\u00e8les distincts : XGBoost et Random Forest pour la classification directionnelle, ARIMA pour la pr\u00e9vision de prix, GARCH pour l'estimation de la volatilit\u00e9, et Prophet pour la d\u00e9tection de tendances et de cycles saisonniers.\n\nLe syst\u00e8me calcule plus de 100 features techniques incluant les indicateurs de tendance (SMA, EMA), de momentum (RSI, MACD, Stochastic), de volatilit\u00e9 (Bandes de Bollinger, ATR), et de volume (OBV, VWAP, MFI). Il d\u00e9tecte \u00e9galement des patterns de chandeliers japonais et int\u00e8gre des donn\u00e9es fondamentales via Yahoo Finance (ratios de valuation, profitabilit\u00e9, croissance).\n\nUn syst\u00e8me de d\u00e9cision par vote pond\u00e9r\u00e9 combine les pr\u00e9dictions des mod\u00e8les avec des poids optimis\u00e9s (XGBoost 25%, Random Forest 25%, ARIMA 20%, Prophet 30%), ajust\u00e9s par la pr\u00e9cision de chaque mod\u00e8le sur le jeu de test. La volatilit\u00e9 GARCH agit comme modificateur de conviction, r\u00e9duisant la confiance en cas de volatilit\u00e9 \u00e9lev\u00e9e.\n\nL'application propose une interface CLI compl\u00e8te pour l'automatisation avec des outils comme n8n ou Zapier, permettant la g\u00e9n\u00e9ration de rapports en JSON, Markdown ou texte. Le projet inclut \u00e9galement une architecture Docker pour le d\u00e9ploiement et des workflows n8n pr\u00eats \u00e0 l'emploi pour l'int\u00e9gration dans des pipelines d'automatisation.",
+      "capsuleImage": "https://storage.ghost.io/c/62/b4/62b4c760-ea29-4ca1-bfee-6ed6d992c5d0/content/images/2025/06/Cover-16-1.png",
+      "images": [],
+      "technologies": [
+        "python",
+        "xgboost",
+        "random forest",
+        "arima",
+        "garch",
+        "prophet",
+        "streamlit",
+        "yfinance"
+      ],
+      "tags": [
+        "Finance",
+        "Machine Learning",
+        "Data Science",
+        "Trading",
+        "Quantitative Analysis",
+        "Dashboard"
+      ],
+      "category": "Tool",
+      "releaseDate": "2026-04-09",
+      "status": "Production",
+      "links": {
+        "github": "https://github.com/EdwinAlkins/Bot-Analyste-Quantitatif"
+      },
+      "experienceId": -1
+    },
+    {
+      "id": 16,
+      "order": 15,
       "title": "Factorio Admin RCON",
       "slug": "factorio-admin-rcon",
       "shortDescription": "A hardened web console that delegates Factorio server moderation without handing out the RCON password \u2014 three server-side roles, bounded commands instead of raw Lua, and an audit log of every action and every refusal.",
       "longDescription": "**Factorio Admin RCON** is not a server manager: it is a hardened RCON admin console. Raw RCON is an all-or-nothing door \u2014 one password, no rate limiting, no trace, and full control of the server for whoever gets through it. This panel puts roles, bounded commands and an audit log in front of that door.\n\nAccess is split into **three roles enforced server-side**: viewers read the server state, moderators kick, ban, mute and message players, administrators get the raw console, saves and the audit log. Hiding a button in the UI is never enough \u2014 the command catalogue is filtered *and* execution re-checks the permission.\n\nModeration actions are **bounded**: the server rebuilds each command from validated fields, so a moderator gets a \"Kick\" button without ever getting arbitrary Lua. Operators can add their own bounded buttons through a JSON catalogue, with their own permission level, again without opening arbitrary code execution. Everything lands in an **SQLite audit log** \u2014 every action *and* every refusal, with the command actually sent.\n\nThe panel also collects optional time series for CPU, memory, player count and server UPS, **without mounting the Docker socket**. It binds to `127.0.0.1` by default, stays on the Compose network so RCON is never published, and ships nonce-based CSP, origin validation, session revocation and per-session / per-IP rate limiting.\n\nBuilt with **Next.js 16**, **React 19** and **TypeScript**, tested with **Vitest**, bilingual English / French inferred from the browser. It is published on Docker Hub for `amd64` and `arm64`, with a **distroless** variant (no shell, no package manager), SBOM and build provenance \u2014 MIT licensed, self-hosted, no telemetry.",
-      "capsuleImage": "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
+      "capsuleImage": "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/brand/logo-256.png",
       "images": [
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/demo.gif",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/audit.png",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/roles.png"
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/demo.mp4",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/audit.png",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/roles.png"
       ],
       "technologies": [
         "nextjs",
@@ -518,7 +614,7 @@
     },
     {
       "id": 12,
-      "order": 15,
+      "order": 16,
       "title": "Automate Simulator",
       "slug": "automate-simulator",
       "shortDescription": "Logiciel de cr\u00e9ation, modification et simulation d'automates pour l'IUT de Valence, permettant de concevoir des graphes d'automatisation, les tester, les simplifier, avec un mode examen pour l'\u00e9valuation.",
@@ -545,7 +641,7 @@
     },
     {
       "id": 13,
-      "order": 16,
+      "order": 17,
       "title": "Copy Contents",
       "slug": "copy-contents",
       "shortDescription": "A VS Code extension to copy the entire contents of a folder to your clipboard in one click \u2014 ideal for feeding context to LLMs (ChatGPT, Claude, Copilot).",
@@ -577,7 +673,7 @@
     },
     {
       "id": 11,
-      "order": 17,
+      "order": 18,
       "title": "RVaultPass",
       "slug": "rvaultpass",
       "shortDescription": "Un gestionnaire de mots de passe s\u00e9curis\u00e9, local et zero-knowledge pour desktop, avec chiffrement AES-256 et base de donn\u00e9es SQLCipher.",
@@ -616,41 +712,8 @@
       "experienceId": -1
     },
     {
-      "id": 17,
-      "order": 7,
-      "title": "AI Coding Agent Harness",
-      "slug": "ai-coding-agent-harness",
-      "shortDescription": "A private plugin marketplace that gives the engineering team's AI coding agents (Claude Code, Codex, Cursor) shared, company-specific skills \u2014 so every assistant follows the same Python, architecture, CI/CD and documentation standards.",
-      "longDescription": "**AI Coding Agent Harness** is an internal toolkit that turns generic AI coding assistants into colleagues who know the house rules. Instead of each developer writing their own prompts, the team installs a shared set of **skills** \u2014 packaged instructions and reference material \u2014 that agents load automatically when the task calls for it.\n\nThe skills cover the team's day-to-day work: a **Python** expert layer with **FastAPI**, **SQLAlchemy** and **Alembic** patterns, an **architecture guardrail** that decides where new code belongs and makes sure every change ships with its contract, migration and tests, a **GitLab CI/CD** standard (unified stages, policies and components), a **MkDocs** documentation-as-code guide, and a skill that files well-formed **Linear** issues for any team. A guiding principle runs through all of them: the agent must never invent a package, command or layer it has not seen in the repository.\n\nThe marketplace ships to **Claude Code**, **OpenAI Codex** and **Cursor** from a single source of truth: a **Python** script generates each tool's catalog and manifests, enforced by a mandatory **pre-commit** hook and validated in **GitLab CI** alongside SAST and secret detection. The documentation is published automatically to the internal developer portal.",
-      "capsuleImage": "/portfolio/projects/ai-coding-agent-harness/clawd.svg",
-      "images": [
-        "/portfolio/projects/ai-coding-agent-harness/clawd.svg"
-      ],
-      "technologies": [
-        "python",
-        "claude-code",
-        "codex",
-        "cursor",
-        "fastapi",
-        "mkdocs",
-        "gitlab-ci",
-        "pre-commit"
-      ],
-      "tags": [
-        "AI",
-        "Developer Experience",
-        "LLM Agents",
-        "Tooling",
-        "Standards"
-      ],
-      "category": "Tool",
-      "releaseDate": "2026-10-19",
-      "status": "Production",
-      "experienceId": 1
-    },
-    {
       "id": 18,
-      "order": 18,
+      "order": 19,
       "title": "Forme Studio",
       "slug": "forme-studio",
       "shortDescription": "A browser extension (Chrome & Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension.",
@@ -681,50 +744,6 @@
       "category": "Tool",
       "releaseDate": "2026-10-25",
       "status": "Beta",
-      "experienceId": -1
-    },
-    {
-      "id": 19,
-      "order": 19,
-      "title": "fastgrpc3",
-      "slug": "fastgrpc3",
-      "shortDescription": "A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14\u00d7 more calls per CPU core than grpc.aio.",
-      "longDescription": "**fastgrpc3** is a FastAPI-like gRPC framework for Python: services are plain `async` functions with Pydantic models, and the framework brings dependency injection, typed clients, rich errors, health checking, server reflection and interactive docs. Protobuf messages are encoded and decoded by [protoruf](https://github.com/EdwinAlkins/protoruf), a Rust library with an optimized codec that goes straight between protobuf bytes and Pydantic models \u2014 no `protoc`, no generated `_pb2` files.\n\nThe project comes with **fastgrpc3-transport**, a gRPC server transport written in Rust on tonic and tokio: HTTP/2, gRPC framing, TLS and flow control run in Rust, and the asyncio loop receives the calls by batches through a PyO3 bridge. Switching transport is one option (`fastgrpc3 run app:app --transport tonic`) \u2014 handlers, dependencies, middlewares and errors do not change, and the whole test suite runs on both transports.\n\nKey points:\n - Up to 14\u00d7 more calls per CPU core than the same app on `grpc.aio`: 62,000 calls/s on one core, 13 \u00b5s of CPU per call, p99 latency 8\u00d7 lower.\n - Optimized protobuf codec through protoruf: encoding 9\u00d7 faster than fastgrpc2 and 55\u00d7 faster than `google.protobuf` + Pydantic, validation included on decoding (or skipped for trusted data).\n - Two ways to write a contract: Pydantic models to `.proto` (field numbers pinned in a lock file, breaking changes caught in CI), or `.proto` files to generated models and typed clients that pass `mypy --strict`.\n - Full gRPC: the four kinds of call, deadlines and cancellation, metadata, standard `google.rpc` error details, TLS and mTLS, compression, health checking and reflection.\n - Production engineering on the Rust side: bounded queues and backpressure, admission control, graceful shutdown, profile-guided optimization, wheels for Linux, macOS and Windows.\n\nBoth packages are open source and published on PyPI.",
-      "capsuleImage": "https://grpc.io/img/logos/grpc-logo.png",
-      "images": [],
-      "technologies": [
-        "python",
-        "rust",
-        "grpc",
-        "tonic",
-        "tokio",
-        "pyo3",
-        "maturin",
-        "protobuf",
-        "pydantic",
-        "asyncio"
-      ],
-      "tags": [
-        "Open Source",
-        "High Performance",
-        "Developer Experience",
-        "Python",
-        "Rust",
-        "gRPC"
-      ],
-      "category": "Library",
-      "releaseDate": "2026-10-30",
-      "status": "Beta",
-      "links": {
-        "github": [
-          "https://github.com/EdwinAlkins/fastgrpc3",
-          "https://github.com/EdwinAlkins/fastgrpc3-transport"
-        ],
-        "pypi": [
-          "https://pypi.org/project/fastgrpc3",
-          "https://pypi.org/project/fastgrpc3-transport"
-        ]
-      },
       "experienceId": -1
     }
   ]

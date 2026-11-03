@@ -60,7 +60,7 @@ const Article: React.FC = () => {
     useEffect(() => {
         const loadContent = async () => {
             const articles = await getArticles()
-            setArticles(articles)
+            setArticles(articles.sort((a, b) => (a.order !== b.order ? a.order - b.order : a.id - b.id)))
         }
         loadContent()
     }, [])

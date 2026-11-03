@@ -2,9 +2,24 @@
   "articles": [
     {
       "id": 1,
+      "order": 1,
       "title": "Protobuf without protoc: the ultimate developer experience for Python",
       "url": "https://dev.to/edwinalkins/protobuf-without-protoc-the-ultimate-developer-experience-for-python-42b4",
       "description": "How to get a great Python developer experience with Protobuf, without dealing with protoc."
+    },
+    {
+      "id": 2,
+      "order": 2,
+      "title": "gRPC in Python, the FastAPI way: models in, models out",
+      "url": "https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6",
+      "description": "Tutorial: a gRPC service from Pydantic models, its .proto, a typed client, tests, then the Rust transport."
+    },
+    {
+      "id": 3,
+      "order": 3,
+      "title": "14\u00d7 faster gRPC in Python, with the handlers still in Python",
+      "url": "https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9",
+      "description": "How 226 \u00b5s became 13 \u00b5s: the bridge between tokio and asyncio, a deadline race I fixed twice, and why the last 40 % came from counting context switches."
     }
   ],
   "experiences": [
@@ -479,12 +494,12 @@
       "slug": "factorio-admin-rcon",
       "shortDescription": "A hardened web console that delegates Factorio server moderation without handing out the RCON password \u2014 three server-side roles, bounded commands instead of raw Lua, and an audit log of every action and every refusal.",
       "longDescription": "**Factorio Admin RCON** is not a server manager: it is a hardened RCON admin console. Raw RCON is an all-or-nothing door \u2014 one password, no rate limiting, no trace, and full control of the server for whoever gets through it. This panel puts roles, bounded commands and an audit log in front of that door.\n\nAccess is split into **three roles enforced server-side**: viewers read the server state, moderators kick, ban, mute and message players, administrators get the raw console, saves and the audit log. Hiding a button in the UI is never enough \u2014 the command catalogue is filtered *and* execution re-checks the permission.\n\nModeration actions are **bounded**: the server rebuilds each command from validated fields, so a moderator gets a \"Kick\" button without ever getting arbitrary Lua. Operators can add their own bounded buttons through a JSON catalogue, with their own permission level, again without opening arbitrary code execution. Everything lands in an **SQLite audit log** \u2014 every action *and* every refusal, with the command actually sent.\n\nThe panel also collects optional time series for CPU, memory, player count and server UPS, **without mounting the Docker socket**. It binds to `127.0.0.1` by default, stays on the Compose network so RCON is never published, and ships nonce-based CSP, origin validation, session revocation and per-session / per-IP rate limiting.\n\nBuilt with **Next.js 16**, **React 19** and **TypeScript**, tested with **Vitest**, bilingual English / French inferred from the browser. It is published on Docker Hub for `amd64` and `arm64`, with a **distroless** variant (no shell, no package manager), SBOM and build provenance \u2014 MIT licensed, self-hosted, no telemetry.",
-      "capsuleImage": "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
+      "capsuleImage": "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/brand/logo-256.png",
       "images": [
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/demo.gif",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/audit.png",
-        "https://raw.githubusercontent.com/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/roles.png"
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/demo.mp4",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/console.png",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/audit.png",
+        "https://media.githubusercontent.com/media/EdwinAlkins/factorio-admin-rcon/main/docs/assets/media/roles.png"
       ],
       "technologies": [
         "nextjs",
@@ -653,8 +668,8 @@
       "order": 18,
       "title": "Forme Studio",
       "slug": "forme-studio",
-      "shortDescription": "A local browser extension (Chrome & Firefox) to capture clothes from online shops, build outfits and prepare a ready-to-paste virtual try-on for ChatGPT \u2014 no server, no API key.",
-      "longDescription": "**Forme Studio** is a browser extension that turns any online shop into a personal wardrobe. With an eyedropper, you click a product image on a shop page and the piece is saved to a local catalog. Its category (top, bottom, jacket, shoes, dress, accessory) is detected automatically from the page itself: JSON-LD, title, breadcrumb and URL. When the signals are ambiguous, the extension asks instead of guessing.\n\nPieces are combined into **outfits**, with one piece per slot and as many accessories as you like. Each outfit can then be exported as a **try-on kit** for ChatGPT: a full-length reference photo of the user, optional face close-up and profile shots, a captioned outfit board in HD, the original product views and a generated prompt. On chatgpt.com, a small button lets you copy the identity board and the outfit board straight into the chat. The generated result is then saved back to the outfit's history, and the outfit is locked into revisions so earlier results are never lost.\n\nEverything stays on the device: images live in **IndexedDB**, nothing is sent anywhere, and the extension declares no data collection. Built with **WXT**, **React** and **TypeScript** on Manifest V3 for both Chrome and Firefox. It uses **Zod** for validation and **fflate** for ZIP export and backup, and is tested with **Vitest** and **Playwright**.",
+      "shortDescription": "A browser extension (Chrome & Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension.",
+      "longDescription": "**Forme Studio** is a browser extension that turns any online shop into a personal wardrobe. With an eyedropper, you click a product image on a shop page and the piece is saved to a local catalog. Its category (top, bottom, jacket, shoes, dress, accessory) is detected automatically from the page itself: JSON-LD, title, breadcrumb and URL. When the signals are ambiguous, the extension asks instead of guessing.\n\nPieces are combined into **outfits**, with one piece per slot and as many accessories as you like. For each outfit, the extension builds a **try-on request** from a full-length reference photo of the user, optional face close-up and profile shots, a captioned outfit board in HD and a generated prompt. A **backend** sends that request to the **GPT image API**, and the result comes back straight into the extension, so the user never has to open ChatGPT. A second engine runs the same request through a **ComfyUI** pipeline, so you can compare the two side by side on fidelity, rendering quality and cost. Every result is saved to the outfit's history, and outfits are locked into revisions so earlier results are never lost.\n\nThe wardrobe and photos stay in the browser in **IndexedDB**. Generation requests go through the backend, which acts as a **stateless relay**: it forwards them to the engines and stores nothing, neither images nor prompts nor results. Built with **WXT**, **React** and **TypeScript** on Manifest V3 for both Chrome and Firefox. It uses **Zod** for validation and **fflate** for export and backup, and is tested with **Vitest** and **Playwright**.",
       "capsuleImage": "/portfolio/projects/forme-studio/icon.svg",
       "images": [
         "/portfolio/projects/forme-studio/icon.svg"
@@ -664,6 +679,8 @@
         "react",
         "wxt",
         "indexeddb",
+        "openai",
+        "comfyui",
         "zod",
         "vitest",
         "playwright"
@@ -679,6 +696,54 @@
       "category": "Tool",
       "releaseDate": "2026-10-25",
       "status": "Beta",
+      "experienceId": -1
+    },
+    {
+      "id": 19,
+      "order": 19,
+      "title": "fastgrpc3",
+      "slug": "fastgrpc3",
+      "shortDescription": "A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14\u00d7 more calls per CPU core than grpc.aio.",
+      "longDescription": "**fastgrpc3** is a FastAPI-like gRPC framework for Python: services are plain `async` functions with Pydantic models, and the framework brings dependency injection, typed clients, rich errors, health checking, server reflection and interactive docs. Protobuf messages are encoded and decoded by [protoruf](https://github.com/EdwinAlkins/protoruf), a Rust library with an optimized codec that goes straight between protobuf bytes and Pydantic models \u2014 no `protoc`, no generated `_pb2` files.\n\nThe project comes with **fastgrpc3-transport**, a gRPC server transport written in Rust on tonic and tokio: HTTP/2, gRPC framing, TLS and flow control run in Rust, and the asyncio loop receives the calls by batches through a PyO3 bridge. Switching transport is one option (`fastgrpc3 run app:app --transport tonic`) \u2014 handlers, dependencies, middlewares and errors do not change, and the whole test suite runs on both transports.\n\nKey points:\n - Up to 14\u00d7 more calls per CPU core than the same app on `grpc.aio`: 62,000 calls/s on one core, 13 \u00b5s of CPU per call, p99 latency 8\u00d7 lower.\n - Optimized protobuf codec through protoruf: encoding 9\u00d7 faster than fastgrpc2 and 55\u00d7 faster than `google.protobuf` + Pydantic, validation included on decoding (or skipped for trusted data).\n - Two ways to write a contract: Pydantic models to `.proto` (field numbers pinned in a lock file, breaking changes caught in CI), or `.proto` files to generated models and typed clients that pass `mypy --strict`.\n - Full gRPC: the four kinds of call, deadlines and cancellation, metadata, standard `google.rpc` error details, TLS and mTLS, compression, health checking and reflection.\n - Production engineering on the Rust side: bounded queues and backpressure, admission control, graceful shutdown, profile-guided optimization, wheels for Linux, macOS and Windows.\n\nBoth packages are open source and published on PyPI.",
+      "capsuleImage": "https://raw.githubusercontent.com/EdwinAlkins/fastgrpc3/main/docs/assets/logo-with-text.png",
+      "images": [],
+      "technologies": [
+        "python",
+        "rust",
+        "grpc",
+        "tonic",
+        "tokio",
+        "pyo3",
+        "maturin",
+        "protobuf",
+        "pydantic",
+        "asyncio"
+      ],
+      "tags": [
+        "Open Source",
+        "High Performance",
+        "Developer Experience",
+        "Python",
+        "Rust",
+        "gRPC"
+      ],
+      "category": "Library",
+      "releaseDate": "2026-10-30",
+      "status": "Beta",
+      "links": {
+        "github": [
+          "https://github.com/EdwinAlkins/fastgrpc3",
+          "https://github.com/EdwinAlkins/fastgrpc3-transport"
+        ],
+        "pypi": [
+          "https://pypi.org/project/fastgrpc3",
+          "https://pypi.org/project/fastgrpc3-transport"
+        ],
+        "article": [
+          "https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6",
+          "https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9"
+        ]
+      },
       "experienceId": -1
     }
   ]

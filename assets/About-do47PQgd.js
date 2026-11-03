@@ -1,4 +1,4 @@
-import"./rolldown-runtime-WkwZ5CU-.js";import{i as e}from"./analytics-n2xay7Jq.js";import{t}from"./react-vendor-DpA1j_ob.js";import{c as n,s as r,u as i}from"./index-C8YUPb-8.js";e();var a=t(),o=i.div`
+import"./rolldown-runtime-WkwZ5CU-.js";import{i as e}from"./analytics-n2xay7Jq.js";import{t}from"./react-vendor-DpA1j_ob.js";import{c as n,s as r,u as i}from"./index-CO116mt5.js";e();var a=t(),o=i.div`
   padding: 2rem;
   color: ${n};
   margin-top: 5rem;

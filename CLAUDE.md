@@ -7,13 +7,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ```bash
 npm start          # Dev server at http://localhost:3000 (alias: npm run dev)
 npm run build      # TypeScript check + Vite build → build/
-npm run lint       # ESLint
+npm run lint       # ESLint — currently broken: eslint is neither installed nor configured
 npm run deploy     # Build then push to GitHub Pages
-npm run generate-pdf  # Render cv/index.html → public/pdf/cv-william-nauroy-v2.pdf via WeasyPrint (uv run --directory cv main.py)
+npm run generate-pdf  # Render the CV to public/pdf/cv-william-nauroy-v2.pdf (see "CV" below)
 npm run db-editor  # Local GUI to edit public/db.json — http://127.0.0.1:5174 (dev tool, not part of the app)
 ```
 
-There are no tests beyond the placeholder `App.test.tsx`.
+There is no test suite for the app (no test runner installed); `npm run build` (type check) is the check to run.
+
+## Skills du repo
+
+Skills versionnés dans `.claude/skills/` (`interview-prep/` reste local, ignoré par git) :
+
+- **Ne jamais lire `public/db.json` en entier** (Read, cat…) : passer par le skill `db-query`
+  (`node .claude/skills/db-query/db.mjs`) pour lister, récupérer un élément ou quelques champs.
+- Ajout ou réécriture d'un projet : skill `project-creator` — proposer le texte et attendre un
+  "valider" explicite avant toute écriture dans `db.json`.
 
 ## Architecture
 
@@ -21,15 +30,15 @@ There are no tests beyond the placeholder `App.test.tsx`.
 
 All content (articles, projects, experiences) is stored in `public/db.json` — no backend. The `src/utils/dbUtils.ts` module provides async fetch wrappers (`getProjects`, `getArticles`, `getExperiences`, `getExperienceById`) that resolve URLs relative to the Vite `BASE_URL` (`/portfolio/`).
 
-Static assets referenced by db.json entries (project images, article markdown files) live under `public/projects/` and `public/articles/` respectively.
+Local project images live under `public/projects/<slug>/` and are referenced in db.json as `/portfolio/projects/<slug>/<file>` (external URLs work too). Articles are only external links (`url` to dev.to / Medium); there is no article content in the repo. Projects and articles are displayed sorted by their `order` field.
 
 ### Dev tool: db.json editor
 
 `devtools/db-editor/` is a standalone local editor for `public/db.json`, decoupled from the React
 app (not in `src`, not in `tsconfig.json`'s `include`, never built or deployed). `npm run db-editor`
 starts a zero-dependency Node server on `127.0.0.1:5174` (`server.mjs`) serving a single vanilla-JS
-page (`index.html`): tabs for the three collections, drag-to-reorder (which rewrites the projects'
-`order`), image thumbnails, a markdown preview and pre-save validation.
+page (`index.html`): tabs for the three collections, drag-to-reorder (which rewrites the `order` of
+projects and articles), image thumbnails, a markdown preview and pre-save validation.
 
 The writer reproduces the file's exact on-disk format — 2-space indent, non-ASCII escaped as
 `\uXXXX`, no trailing newline, keys in the order declared by `SCHEMA` in `index.html` — so saving
@@ -38,7 +47,7 @@ Every save first copies the previous content to `public/db.json.bak` (gitignored
 
 ### Routing
 
-`App.tsx` mounts a `BrowserRouter` with a fixed `/portfolio/` base (set in `vite.config.ts`). All routes beyond home are lazy-loaded with `React.lazy`. Route structure:
+`App.tsx` mounts a `BrowserRouter` with a fixed `/portfolio/` base (set in `vite.config.mts`). All routes beyond home are lazy-loaded with `React.lazy`. Route structure:
 
 | Path | View |
 |------|------|
@@ -47,10 +56,11 @@ Every save first copies the previous content to `public/db.json.bak` (gitignored
 | `/portfolio/experience` | Experience |
 | `/portfolio/projects` | Projects list |
 | `/portfolio/project/:id` | Single project (Project.tsx) |
-| `/portfolio/articles` | Articles list |
+| `/portfolio/articles` | Articles list (each entry opens its external URL) |
+| `/portfolio/privacy` | Privacy policy (analytics / cookies) |
 | `*` (any other) | NotFound (catch-all 404) |
 
-Note: there is **no** `/portfolio/article/:id` route registered in `App.tsx` — an article-detail URL currently falls through to the `NotFound` catch-all.
+The project route uses the numeric `id`, not the slug.
 
 ### Styling
 
@@ -68,13 +78,23 @@ Font Awesome icons are loaded via CDN in `index.html` (`<link>` tag) — no npm 
 
 ### Key components
 
-- `src/components/CommandBarv2.tsx` — active command palette (`Ctrl/Cmd + K`), loads projects/articles from dbUtils, navigates via react-router
-- `src/components/CommandBar.tsx` — legacy version, no longer used
-- `src/components/Makdown.tsx` — wrapper around `react-markdown` with `remark-gfm` and `rehype-raw`
+- `src/views/Header/Header.tsx` — top navigation, mounts the command palette
+- `src/components/CommandBarv2.tsx` — command palette (`Ctrl/Cmd + K`, built on `cmdk`): searches projects and articles from dbUtils, navigates via react-router
+- `src/components/ConsentBanner.tsx` — GDPR consent banner for PostHog (shown while the choice is pending)
+- `src/views/Projects/Project.tsx` — project page; `parseDescription()` renders `longDescription`. It is **not** Markdown: only paragraphs (blank line), `**bold**` and `- ` / `* ` bullets. Links, inline code, headings and numbered lists show up as raw text.
+- `src/utils/mediaUtils.ts` — `isVideo()`: an image entry ending in `.mp4/.webm/.ogg` is rendered as a `<video>`
 
 ### CV
 
-The CV lives as a standalone HTML/CSS file at `cv/index.html` (top-level, outside `public/` — it is *not* served by the app, only used to generate the PDF). `npm run generate-pdf` runs `cv/main.py` via `uv` (Python ≥ 3.14, WeasyPrint) to render it to `public/pdf/cv-william-nauroy-v2.pdf`, which the app *does* serve. The old Puppeteer-based generator is kept as `cv/generate-pdf.js` and exposed via `npm run generate-pdf:old`.
+The CV is written in HTML/CSS and rendered to PDF with **WeasyPrint** (Python):
+
+- Content: `cv/index.html`. Style and A4 layout: `cv/css/style.css` (`@page` / `@media print`). It sits outside `public/`, so the app does not serve it.
+- `npm run generate-pdf` runs `uv run --directory cv main.py`. `uv` installs Python ≥ 3.14 and `weasyprint` from `cv/pyproject.toml` / `cv/uv.lock` on its own. WeasyPrint may need system libraries (Pango, Cairo).
+- `cv/main.py` renders the HTML and CSS to `public/pdf/cv-william-nauroy-v2.pdf`, the file the site serves. The script holds no content: edit the HTML/CSS, then regenerate and check the PDF (WeasyPrint can render slightly differently from a browser).
+- `*.pdf` is gitignored, so the generated PDF is not committed; it reaches the site through `npm run deploy`.
+- `cv/generate-pdf.js` (Puppeteer, `npm run generate-pdf:old`) is the obsolete generator: do not use it.
+
+Details: `cv/README.md`.
 
 ### Analytics
 

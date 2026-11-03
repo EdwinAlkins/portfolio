@@ -30,6 +30,9 @@ uv.lock
 .env
 
 .claude/*
+!.claude/skills/
+# Profil perso et préparation d'entretiens : reste local
+.claude/skills/interview-prep/
 .vscode/*
 
 # Documents privés (préparation entretiens, notes perso)

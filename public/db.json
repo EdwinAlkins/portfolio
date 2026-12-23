@@ -24,22 +24,32 @@
   ],
   "experiences": [
     {
+      "id": 7,
+      "title": "Senior Software Engineer & Tech Lead",
+      "company": "Lengow",
+      "companyUrl": "https://www.lengow.com",
+      "startDate": "November 2026",
+      "endDate": "Present",
+      "description": "Senior software engineer and tech lead on an e-commerce platform.",
+      "technologies": ""
+    },
+    {
       "id": 1,
       "title": "Full Stack Developer",
       "company": "D-ICE Engineering",
       "companyUrl": "https://www.dice-engineering.com",
-      "startDate": "2022",
-      "endDate": "Present",
+      "startDate": "November 2021",
+      "endDate": "2026",
       "description": "Development of web and desktop applications for maritime routing. Scrapping of weather data.",
       "technologies": "Technologies used are Kubernetes, AWS, Python, React, Node.js, Vue.js, PostgreSQL, Docker, React Native, C++, Go."
     },
     {
       "id": 2,
-      "title": "Software Architect",
+      "title": "Full Stack Developer (6-month internship)",
       "company": "ASI",
       "companyUrl": "https://www.asi.fr",
-      "startDate": "2021",
-      "endDate": "2022",
+      "startDate": "March 2021",
+      "endDate": "August 2021",
       "description": "Architecture and development of web solutions for key accounts.",
       "technologies": "Technologies used include React, Node.js, PostgreSQL, Docker, Vue.js, React, Java, Azure."
     },
@@ -48,8 +58,8 @@
       "title": "Internship Software Developer",
       "company": "EUVEKA",
       "companyUrl": "https://www.euveka.com",
-      "startDate": "June 2019",
-      "endDate": "July 2019",
+      "startDate": "June 2020",
+      "endDate": "July 2020",
       "description": "Development of a cross-platform application for mannequin robot control.",
       "technologies": "Technologies used are RAD Studio, C, Rust."
     },
@@ -68,7 +78,7 @@
       "title": "Software Developer",
       "company": "LPG System",
       "companyUrl": "https://www.lpg-group.com",
-      "startDate": "Mai 2018",
+      "startDate": "May 2018",
       "endDate": "August 2018",
       "description": "Internship and interim assignments in industrial supervision software development.",
       "technologies": "Technologies used are Java, MySQL, Android, PHP."
@@ -219,7 +229,7 @@
       "title": "Information System Mapping & Modernization",
       "slug": "information-system-mapping-modernization",
       "shortDescription": "Mapping and modernization of a key account's information system: studying the existing setup, designing a microservices architecture to break down legacy monoliths, and implementing a centralized Keycloak authentication service.",
-      "longDescription": "As a **software architect** at ASI, I led the mapping and modernization of a key account's information system, with the goal of pooling and streamlining its services. The mission combined analysis, architecture design, and hands-on implementation, together with advisory support to the client throughout.\n\nThe work started with a full **study and mapping of the existing IS** to identify what could be shared and consolidated. From there, I designed a target **microservices architecture** to progressively break down legacy **monolithic applications** into smaller, independent services \u2014 more scalable and easier to maintain.\n\nA key deliverable was a **centralized authentication service built with Keycloak**, providing unified identity and access management across the system. The stack relied on **Java** for backend services, **React** for the front-end interfaces, and **Microsoft Azure** for hosting \u2014 and the role also involved advising the client on modernization and security choices.",
+      "longDescription": "During a **6-month internship** at ASI, I worked on the mapping and modernization of a key account's information system, with the goal of pooling and streamlining its services. The mission combined analysis, architecture design, and hands-on implementation, together with advisory support to the client throughout.\n\nThe work started with a full **study and mapping of the existing IS** to identify what could be shared and consolidated. From there, I designed a target **microservices architecture** to progressively break down legacy **monolithic applications** into smaller, independent services \u2014 more scalable and easier to maintain.\n\nA key deliverable was a **centralized authentication service built with Keycloak**, providing unified identity and access management across the system. The stack relied on **Java** for backend services, **React** for the front-end interfaces, and **Microsoft Azure** for hosting \u2014 and the role also involved advising the client on modernization and security choices.",
       "capsuleImage": "https://www.appviewx.com/wp-content/uploads/2023/02/Microservices-Architecture.png",
       "images": [],
       "technologies": [

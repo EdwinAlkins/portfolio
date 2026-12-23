@@ -406,7 +406,7 @@ export const CommandBar: React.FC = () => {
                 <Command.Item
                   value="linkedin"
                   keywords={['linkedin', 'network', 'professional']}
-                  onSelect={() => handleOpenLink('https://www.linkedin.com/in/william-nauroy1998', 'LinkedIn')}
+                  onSelect={() => handleOpenLink('https://www.linkedin.com/in/william-nauroy', 'LinkedIn')}
                 >
                   <SearchResultIcon className="fab fa-linkedin" $type="page" />
                   <SearchResultTitle>LinkedIn</SearchResultTitle>

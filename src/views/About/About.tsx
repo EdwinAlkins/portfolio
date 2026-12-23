@@ -109,10 +109,10 @@ const About: React.FC = () => {
         <TextColumn>
           <Description>
             Hello, my name is <span>William</span> and I'm currently working at{' '}
-            <CompanyLink href="https://dice-engineering.com/" target="_blank" rel="noopener noreferrer">
-              D-ICE Engineering
+            <CompanyLink href="https://www.lengow.com/" target="_blank" rel="noopener noreferrer">
+              Lengow
             </CompanyLink>{' '}
-            as a <span>Full Stack & DevOps Engineer</span>.
+            as a <span>Senior Software Engineer & Tech Lead</span>.
             <br />
             <br />
             I graduated from the{' '}

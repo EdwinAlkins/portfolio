@@ -112,7 +112,7 @@ body {
 .cv-contact-sep { margin: 0 4pt; color: #999; }
 
 /* ---------- SECTIONS ---------- */
-.cv-section { margin-bottom: 14pt; }
+.cv-section { margin-bottom: 10pt; }
 .cv-section h2 {
   font-size: 13pt;
   color: var(--accent);
@@ -126,12 +126,12 @@ body {
   font-size: 10pt;
 }
 
-.cv-item { margin-bottom: 8pt; }
+.cv-item { margin-bottom: 6pt; }
 .cv-item h3 { font-size: 11.5pt; margin-bottom: 1pt; }
 .cv-date { font-weight: bold; color: #555; margin-bottom: 2pt; font-size: var(--size-secondary); }
 .cv-company { font-style: italic; color: #555; margin-bottom: 2pt; font-size: var(--size-secondary); }
 .cv-item ul { margin-left: 1.2em; font-size: var(--size-secondary); }
-.cv-item li { margin-bottom: 3pt; }
+.cv-item li { margin-bottom: 2pt; }
 
 /* ---------- SKILLS (sidebar) ---------- */
 .cv-skills {

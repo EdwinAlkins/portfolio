@@ -361,6 +361,12 @@ const ModalNav = styled.button`
   border-radius: 4px;
   transition: background 0.2s ease;
 
+  @media (max-width: 768px) {
+    z-index: 1;
+    padding: 0.5rem 0.9rem;
+    background: rgba(3, 7, 17, 0.7);
+  }
+
   &:hover {
     background: rgba(144, 205, 244, 0.4);
   }
@@ -373,10 +379,18 @@ const ModalNav = styled.button`
 
 const ModalNavPrev = styled(ModalNav)`
   left: -80px;
+
+  @media (max-width: 768px) {
+    left: 0;
+  }
 `;
 
 const ModalNavNext = styled(ModalNav)`
   right: -80px;
+
+  @media (max-width: 768px) {
+    right: 0;
+  }
 `;
 
 const ModalCounter = styled.div`

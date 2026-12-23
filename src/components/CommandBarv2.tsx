@@ -124,16 +124,6 @@ const StyledCommand = styled(Command)<{ $isMobile?: boolean }>`
         font-size: 0;
         background: ${black2};
 
-        &::before {
-          content: '⌘';
-          font-size: 1.1rem;
-          color: ${gray1};
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          height: 100%;
-        }
-
         &::placeholder {
           opacity: 0;
         }
@@ -176,6 +166,21 @@ const ShortcutHint = styled.div`
 
   @media (max-width: 768px) {
     display: none;
+  }
+`;
+
+// Mobile only: the collapsed search bar is a bare 40px button.
+const MobileSearchIcon = styled.i`
+  display: none;
+
+  @media (max-width: 768px) {
+    display: block;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: ${gray1};
+    pointer-events: none;
   }
 `;
 
@@ -300,6 +305,8 @@ export const CommandBar: React.FC = () => {
 
   return (
     <SearchContainer>
+      {/* Outside StyledCommand: its mobile transform would confine a fixed child. */}
+      {open && <Overlay onClick={() => setOpen(false)} />}
       <StyledCommand 
         shouldFilter={true} 
         data-opened={open}
@@ -429,15 +436,17 @@ export const CommandBar: React.FC = () => {
                 </Command.Item>
               </Command.Group>
             </Command.List>
-            <Overlay onClick={() => setOpen(false)} />
           </>
         )}
       </StyledCommand>
       {!open && (
-        <ShortcutHint>
-          <KeyboardKey>⌘</KeyboardKey>
-          <KeyboardKey>K</KeyboardKey>
-        </ShortcutHint>
+        <>
+          <MobileSearchIcon className="fas fa-search" aria-hidden="true" />
+          <ShortcutHint>
+            <KeyboardKey>⌘</KeyboardKey>
+            <KeyboardKey>K</KeyboardKey>
+          </ShortcutHint>
+        </>
       )}
     </SearchContainer>
   );

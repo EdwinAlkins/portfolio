@@ -77,6 +77,7 @@ const LookAroundTitle = styled.h3`
 
 const ButtonGroup = styled.div`
   display: flex;
+  flex-wrap: wrap;
   gap: 1rem;
   justify-content: center;
 `;

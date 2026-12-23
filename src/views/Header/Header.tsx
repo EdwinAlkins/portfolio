@@ -48,6 +48,7 @@ const Navigation = styled.nav<{ $isOpen: boolean }>`
     display: ${({ $isOpen }) => ($isOpen ? 'flex' : 'none')};
     flex-direction: column;
     position: absolute;
+    z-index: 10;
     top: 3rem;
     right: 0;
     background-color: ${black1};

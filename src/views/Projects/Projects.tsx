@@ -13,7 +13,7 @@ const ProjectContainer = styled.div`
 
 const ProjectGrid = styled.div`
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(350px, 100%), 1fr));
   gap: 2rem;
   max-width: 1400px;
   margin: 0 auto;
@@ -21,8 +21,10 @@ const ProjectGrid = styled.div`
 
 const PageHeader = styled.div`
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
+  gap: 1rem;
   margin-bottom: 2rem;
 `;
 
@@ -46,6 +48,7 @@ const PageSubtitle = styled.p`
 
 const FilterContainer = styled.div`
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 `;
 

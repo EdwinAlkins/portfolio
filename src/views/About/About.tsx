@@ -88,6 +88,11 @@ const TechIcons = styled.div`
   display: flex;
   gap: 1rem;
   margin-top: 1rem;
+
+  @media (max-width: 768px) {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
 `;
 
 const TechIcon = styled.a`

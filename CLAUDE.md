@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ```bash
 npm start          # Dev server at http://localhost:3000 (alias: npm run dev)
-npm run build      # TypeScript check + Vite build → build/
+npm run build      # TypeScript check + Vite build + static pages (scripts/prerender.mjs) → build/
 npm run lint       # ESLint — currently broken: eslint is neither installed nor configured
 npm run deploy     # Build then push to GitHub Pages
 npm run generate-pdf  # Render the CV to public/pdf/cv-william-nauroy-v2.pdf (see "CV" below)
@@ -55,12 +55,21 @@ Every save first copies the previous content to `public/db.json.bak` (gitignored
 | `/portfolio/about` | About |
 | `/portfolio/experience` | Experience |
 | `/portfolio/projects` | Projects list |
-| `/portfolio/project/:id` | Single project (Project.tsx) |
+| `/portfolio/project/:slug` | Single project (Project.tsx) |
 | `/portfolio/articles` | Articles list (each entry opens its external URL) |
 | `/portfolio/privacy` | Privacy policy (analytics / cookies) |
 | `*` (any other) | NotFound (catch-all 404) |
 
-The project route uses the numeric `id`, not the slug.
+The project route uses the `slug`; the numeric `id` still works for old links.
+
+### SEO / static pages
+
+GitHub Pages answers 404 for any path without a file, so `scripts/prerender.mjs` (last step of
+`npm run build`) writes `build/<route>/index.html` for every page and project, with its own title,
+description, share image, canonical URL, JSON-LD and readable text, plus `sitemap.xml`. It replaces
+the `seo:start` / `seo:end` block and the empty `#root` of `index.html`: keep both. Page titles and
+descriptions live in `src/site.json`, shared with `usePageTitle()`; projects come from `db.json`.
+A new route must be added to `App.tsx` and `src/site.json`. Slugs are public URLs: do not rename them.
 
 ### Styling
 

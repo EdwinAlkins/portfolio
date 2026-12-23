@@ -4,6 +4,8 @@ import { gray1, blue1 } from '../../contantes/color';
 import { Experience as ExperienceType } from '../../type';
 import { getExperiences } from '../../utils/dbUtils';
 import { usePostHog } from '@posthog/react';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 
 const ExperienceContainer = styled.div`
   padding: 2rem;
@@ -154,6 +156,7 @@ const Description = styled.p`
 
 const Experience: React.FC = () => {
     const posthog = usePostHog();
+    usePageTitle(site.pages.experience.title);
     const [experiences, setExperiences] = useState<ExperienceType[]>([]);
 
     useEffect(() => {

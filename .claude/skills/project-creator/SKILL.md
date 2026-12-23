@@ -215,7 +215,7 @@ avant d'écrire. "annuler" abandonne sans rien écrire.
 4. Vérifier : `node .claude/skills/db-query/db.mjs get projects <slug> --fields id,order,title`,
    puis `git diff --stat` (seules les lignes du projet doivent bouger).
 5. `npm run build` pour attraper une erreur TypeScript.
-6. Donner l'URL : `/portfolio/project/<id>` (la route utilise l'**id** numérique, pas le slug).
+6. Donner l'URL : `/portfolio/project/<slug>` (l'ancien format avec l'id numérique marche encore).
    Rappeler que les images peuvent être remplacées plus tard par de vraies captures.
 
 Alternative manuelle : `npm run db-editor` (éditeur local sur http://127.0.0.1:5174).

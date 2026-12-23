@@ -1,0 +1,43 @@
+{
+  "owner": "William Nauroy",
+  "origin": "https://edwinalkins.github.io",
+  "defaultImage": "/portfolio/logov2_512.png",
+  "sameAs": [
+    "https://github.com/EdwinAlkins",
+    "https://www.linkedin.com/in/william-nauroy",
+    "https://dev.to/edwinalkins",
+    "https://medium.com/@william.nauroy_21306"
+  ],
+  "pages": {
+    "home": {
+      "path": "",
+      "title": "William Nauroy – Senior Software Engineer & Tech Lead (Python, Rust, AWS)",
+      "description": "Portfolio of William Nauroy, senior software engineer and tech lead in Nantes, France. Python, Rust, AWS and Kubernetes projects, open source libraries and articles."
+    },
+    "about": {
+      "path": "about",
+      "title": "About",
+      "description": "William Nauroy is a senior software engineer and tech lead at Lengow, and a Polytech Nantes computer science graduate. Frontend, backend, architecture and DevOps."
+    },
+    "experience": {
+      "path": "experience",
+      "title": "Experience",
+      "description": "Work experience and education of William Nauroy: Lengow, D-ICE Engineering, ASI, EUVEKA, LPG System and Polytech Nantes."
+    },
+    "projects": {
+      "path": "projects",
+      "title": "Projects",
+      "description": "Professional and open source projects by William Nauroy: Python and Rust libraries, cloud services on AWS and Kubernetes, desktop and AI applications."
+    },
+    "articles": {
+      "path": "articles",
+      "title": "Articles",
+      "description": "Technical articles by William Nauroy on Python, gRPC, Protobuf and Rust."
+    },
+    "privacy": {
+      "path": "privacy",
+      "title": "Privacy Policy",
+      "description": "How this portfolio uses analytics and cookies, and how to change your choice."
+    }
+  }
+}

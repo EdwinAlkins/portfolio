@@ -3,6 +3,8 @@ import styled from 'styled-components';
 import { blue1, gray1, gray2 } from '../../contantes/color';
 import { Link } from 'react-router';
 import { usePostHog } from '@posthog/react';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 
 const HomeContainer = styled.div`
   position: relative;
@@ -100,6 +102,7 @@ const NavButton = styled(Link)`
 
 const Home: React.FC = () => {
     const posthog = usePostHog();
+    usePageTitle(site.pages.home.title);
 
     const handleResumeClick = () => {
         // High-intent signal: a recruiter opening the CV.
@@ -117,7 +120,7 @@ const Home: React.FC = () => {
 
     return (
         <HomeContainer>
-            <Title>Hi, I'm Nauroy William !</Title>
+            <Title>Hi, I'm William Nauroy!</Title>
             <Subtitle>
                 I'm a <span>Full Stack & DevOps Engineer</span>.
             </Subtitle>

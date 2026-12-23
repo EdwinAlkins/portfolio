@@ -5,6 +5,8 @@ import ProjectCard from './CardProject';
 import { getProjects } from '../../utils/dbUtils';
 import { Project as ProjectType } from '../../type';
 import { usePostHog } from '@posthog/react';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 
 const ProjectContainer = styled.div`
   padding: 2rem;
@@ -73,6 +75,7 @@ type FilterType = 'all' | 'personal' | 'professional';
 
 const Projects: React.FC = () => {
     const posthog = usePostHog();
+    usePageTitle(site.pages.projects.title);
     const [projects, setProjects] = useState<ProjectType[]>([])
     const [filter, setFilter] = useState<FilterType>('all')
 
@@ -126,8 +129,8 @@ const Projects: React.FC = () => {
                 </FilterContainer>
             </PageHeader>
             <ProjectGrid>
-                {filteredProjects.map((project) => (
-                    <ProjectCard key={project.id} project={project} />
+                {filteredProjects.map((project, index) => (
+                    <ProjectCard key={project.id} project={project} eager={index < 3} />
                 ))}
             </ProjectGrid>
         </ProjectContainer>

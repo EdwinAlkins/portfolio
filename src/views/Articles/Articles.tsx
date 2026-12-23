@@ -4,6 +4,8 @@ import { usePostHog } from '@posthog/react';
 import { blue1, gray1, gray2 } from '../../contantes/color';
 
 import { getArticles } from '../../utils/dbUtils';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 import { Article as ArticleType } from '../../type';
 
 const ArticleContainer = styled.div`
@@ -56,6 +58,7 @@ const ArticleDescription = styled.p`
 const Article: React.FC = () => {
     const [articles, setArticles] = useState<ArticleType[]>([])
     const posthog = usePostHog();
+    usePageTitle(site.pages.articles.title);
 
     useEffect(() => {
         const loadContent = async () => {

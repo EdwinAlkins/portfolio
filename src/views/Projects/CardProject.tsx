@@ -170,13 +170,15 @@ const ViewDetailsLink = styled.span`
 
 interface CardProjectProps {
     project: Project;
+    // Load the image at once (first row) instead of when it nears the screen.
+    eager?: boolean;
 }
 
-const CardProject: React.FC<CardProjectProps> = ({ project }) => {
+const CardProject: React.FC<CardProjectProps> = ({ project, eager = false }) => {
     const posthog = usePostHog();
 
     return (
-        <CardLink to={`/portfolio/project/${project.id}`} onClick={() => posthog?.capture('project_card_clicked', { project_id: project.id, project_title: project.title, category: project.category })}>
+        <CardLink to={`/portfolio/project/${project.slug}`} onClick={() => posthog?.capture('project_card_clicked', { project_id: project.id, project_title: project.title, category: project.category })}>
             <CardContainer>
                 <CardImage>
                     {isVideo(project.capsuleImage) ? (
@@ -190,6 +192,8 @@ const CardProject: React.FC<CardProjectProps> = ({ project }) => {
                         />
                     ) : (
                         <CardImageImg 
+                            loading={eager ? 'eager' : 'lazy'}
+                            decoding="async"
                             src={project.capsuleImage} 
                             alt={project.title} 
                         />

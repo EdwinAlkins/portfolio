@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { gray1, blue1, black2 } from '../../contantes/color';
 import { getProjects, getExperienceById } from '../../utils/dbUtils';
 import { isVideo } from '../../utils/mediaUtils';
+import { usePageTitle } from '../../utils/usePageTitle';
 import { Project as ProjectType, Experience } from '../../type';
 import { Link, useParams } from 'react-router';
 import { usePostHog } from '@posthog/react';
@@ -401,47 +402,51 @@ const ModalCounter = styled.div`
 `;
 
 const Project: React.FC = () => {
-    const { id } = useParams();
+    // The slug, or the numeric id for old links.
+    const { slug } = useParams();
     const posthog = usePostHog();
     const [project, setProject] = useState<ProjectType | null>(null)
     const [loading, setLoading] = useState(true);
     const [experience, setExperience] = useState<Experience | null>(null);
     const [modalOpen, setModalOpen] = useState(false);
     const [currentImageIndex, setCurrentImageIndex] = useState(0);
-    // Kept in a ref so the title is available in the time-tracking cleanup
+    usePageTitle(project?.title);
+    // Kept in a ref so the project is available in the time-tracking cleanup
     // without making that effect re-run (and reset the timer) on load.
-    const projectTitleRef = useRef<string | undefined>(undefined);
+    const projectRef = useRef<ProjectType | null>(null);
+    // Analytics keep the numeric id, whichever URL was used.
+    const projectId = project ? String(project.id) : undefined;
 
     useEffect(() => {
-        projectTitleRef.current = project?.title;
+        projectRef.current = project;
     }, [project]);
 
     // Measure how long the visitor stays on a project page. The effect is keyed
-    // on `id` only, so the timer starts once per project and the cleanup fires
+    // on `slug` only, so the timer starts once per project and the cleanup fires
     // on unmount or when navigating to another project.
     useEffect(() => {
-        if (!id) return;
+        if (!slug) return;
         const startTime = Date.now();
         return () => {
             const timeSpentSeconds = Math.round((Date.now() - startTime) / 1000);
             if (timeSpentSeconds < 1) return;
             posthog?.capture('project_view_time', {
-                project_id: id,
-                project_title: projectTitleRef.current,
+                project_id: projectRef.current ? String(projectRef.current.id) : slug,
+                project_title: projectRef.current?.title,
                 time_spent_seconds: timeSpentSeconds,
             });
             if (timeSpentSeconds > 20) {
                 posthog?.setPersonProperties({ is_engaged_reader: true });
             }
         };
-    }, [id, posthog]);
+    }, [slug, posthog]);
 
     useEffect(() => {
         const loadContent = async () => {
             setLoading(true);
             try {
                 const projects = await getProjects()
-                const foundProject = projects.find((project) => String(project.id) === id) || null
+                const foundProject = projects.find((project) => project.slug === slug || String(project.id) === slug) || null
                 setProject(foundProject)
 
                 if (foundProject?.experienceId && foundProject.experienceId > 0) {
@@ -455,13 +460,13 @@ const Project: React.FC = () => {
             }
         }
         loadContent()
-    }, [id])
+    }, [slug])
 
     const openModal = useCallback((index: number) => {
         setCurrentImageIndex(index);
         setModalOpen(true);
-        posthog?.capture('project_image_modal_opened', { project_id: id, image_index: index });
-    }, [id, posthog]);
+        posthog?.capture('project_image_modal_opened', { project_id: projectId, image_index: index });
+    }, [projectId, posthog]);
 
     const closeModal = useCallback(() => {
         setModalOpen(false);
@@ -564,6 +569,8 @@ const Project: React.FC = () => {
                                 ) : (
                                     <ImageItem 
                                         key={index}
+                                        loading="lazy"
+                                        decoding="async"
                                         src={image} 
                                         alt={`${project.title} - Image ${index + 1}`}
                                         onClick={() => openModal(index)}
@@ -585,7 +592,7 @@ const Project: React.FC = () => {
                                 const label = meta?.label ?? formatLinkLabel(linkType);
                                 const urls = Array.isArray(value) ? value : [value];
                                 return urls.map((url, index) => (
-                                    <LinkButton key={`${linkType}-${index}`} href={url} target="_blank" rel="noopener noreferrer" onClick={() => posthog?.capture('project_link_clicked', { project_id: id, link_type: linkType, url })}>
+                                    <LinkButton key={`${linkType}-${index}`} href={url} target="_blank" rel="noopener noreferrer" onClick={() => posthog?.capture('project_link_clicked', { project_id: projectId, link_type: linkType, url })}>
                                         {icon && <i className={icon}></i>} {label}{urls.length > 1 ? ` #${index + 1}` : ''}
                                     </LinkButton>
                                 ));

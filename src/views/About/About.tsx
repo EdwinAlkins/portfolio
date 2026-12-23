@@ -1,6 +1,8 @@
 import React from 'react';
 import styled from 'styled-components';
 import { gray1, blue1 } from '../../contantes/color';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 
 const AboutContainer = styled.div`
   padding: 2rem;
@@ -106,6 +108,7 @@ const TechIcon = styled.a`
 `;
 
 const About: React.FC = () => {
+  usePageTitle(site.pages.about.title);
   const technologies = ["python", "docker", "aws", "react", "node", "git", "linux", "js", "java", "rust"]
   return (
     <AboutContainer>

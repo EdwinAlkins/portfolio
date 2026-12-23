@@ -47,7 +47,7 @@ function App() {
               <Route path="/portfolio/about" element={<About />} />
               <Route path="/portfolio/experience" element={<Experience />} />
               <Route path="/portfolio/projects" element={<Projects />} />
-              <Route path="/portfolio/project/:id" element={<Project />} />
+              <Route path="/portfolio/project/:slug" element={<Project />} />
               <Route path="/portfolio/articles" element={<Articles />} />
               <Route path="/portfolio/privacy" element={<Privacy />} />
               <Route path="*" element={<NotFound />} />

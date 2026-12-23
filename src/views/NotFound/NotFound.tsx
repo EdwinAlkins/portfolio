@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router';
 import { usePostHog } from '@posthog/react';
+import { usePageTitle } from '../../utils/usePageTitle';
 import { blue1, gray1, gray2 } from '../../contantes/color';
 
 const NotFoundContainer = styled.div`
@@ -48,6 +49,7 @@ const HomeLink = styled(Link)`
 
 const NotFound: React.FC = () => {
   const posthog = usePostHog();
+  usePageTitle('Page not found');
 
   useEffect(() => {
     // Surfaces dead links (e.g. stale CV URLs in circulation) hitting the

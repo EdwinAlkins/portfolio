@@ -375,7 +375,7 @@ export const CommandBar: React.FC = () => {
                       key={project.id}
                       value={project.title.toLowerCase()}
                       keywords={[project.title, project.category, ...project.tags, ...project.technologies].map(k => k.toLowerCase())}
-                      onSelect={() => handleNavigate(`/portfolio/project/${project.id}`, project.title)}
+                      onSelect={() => handleNavigate(`/portfolio/project/${project.slug}`, project.title)}
                     >
                       <SearchResultIcon className="fas fa-folder" $type="project" />
                       <SearchResultTitle>{project.title}</SearchResultTitle>

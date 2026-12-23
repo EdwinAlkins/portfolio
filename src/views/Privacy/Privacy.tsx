@@ -2,6 +2,8 @@ import React from 'react';
 import styled from 'styled-components';
 import { Link } from 'react-router';
 import { usePostHog } from '@posthog/react';
+import { usePageTitle } from '../../utils/usePageTitle';
+import site from '../../site.json';
 import { blue1, gray1, gray2 } from '../../contantes/color';
 
 const Container = styled.div`
@@ -82,6 +84,7 @@ const BackLink = styled(Link)`
 
 const Privacy: React.FC = () => {
   const posthog = usePostHog();
+  usePageTitle(site.pages.privacy.title);
 
   // Reset the explicit choice back to "pending" so the consent banner
   // (rendered in App.tsx) reappears and the visitor can change their mind.

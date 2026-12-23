@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>High-Performance Routing Orchestrator - William Nauroy</title>
+    <meta name="description" content="A FastAPI REST API that orchestrates intensive maritime routing computations on Amazon EKS — queuing requests through SQS and spinning up compute pods on demand via Argo Events, at scale and reliably." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/high-performance-routing-orchestrator/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/high-performance-routing-orchestrator/" />
+    <meta property="og:title" content="High-Performance Routing Orchestrator - William Nauroy" />
+    <meta property="og:description" content="A FastAPI REST API that orchestrates intensive maritime routing computations on Amazon EKS — queuing requests through SQS and spinning up compute pods on demand via Argo Events, at scale and reliably." />
+    <meta property="og:image" content="https://edwinalkins.github.io/portfolio/logov2_512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"High-Performance Routing Orchestrator","description":"A FastAPI REST API that orchestrates intensive maritime routing computations on Amazon EKS — queuing requests through SQS and spinning up compute pods on demand via Argo Events, at scale and reliably.","url":"https://edwinalkins.github.io/portfolio/project/high-performance-routing-orchestrator/","keywords":"API, Cloud, DevOps, High-Performance, Orchestration, python, fastapi, kubernetes, aws, cpp, docker, rds, sqs, argo, pgbouncer, grafana, react","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>High-Performance Routing Orchestrator</h1><p>A FastAPI REST API that orchestrates intensive maritime routing computations on Amazon EKS — queuing requests through SQS and spinning up compute pods on demand via Argo Events, at scale and reliably.</p><p>This service is the <strong>backend engine</strong> that powers <strong>Tactics</strong>, D-ICE's B2B maritime routing software. It acts as the <strong>central entry point</strong> through which the application requests ship route calculations — computing the best possible routes for vessels by accounting for weather, travel time, and fuel — and exposes that capability through a single, consistent <strong>FastAPI</strong> (Python) REST API.</p><p>Because these calculations are heavy, incoming requests are queued through <strong>AWS SQS</strong> and picked up by compute pods that are <strong>spun up on demand via Argo Events</strong> inside a Kubernetes cluster on <strong>Amazon EKS</strong>, then scaled back down once the work is done. This lets many routing jobs run in parallel without slowing each other down, and keeps the system <strong>reliable</strong> even during peak demand. Persistent data lives in <strong>AWS RDS (PostgreSQL)</strong>, with <strong>PgBouncer</strong> handling connection pooling so the database stays stable under bursts of parallel workers.</p><p>The platform also comes with dedicated observability. A <strong>Grafana</strong> dashboard gives an at-a-glance overview of usage and basic routing visualizations, while a <strong>custom React tool</strong> allows deeper inspection of individual routings — helping to understand why certain calculations failed and to <strong>export results in a decision-support format</strong>, used to guide and support ship captains on the routes they have actually sailed.</p><p>Rather than developing the C++ routing engine itself, the project focuses on wrapping it in a <strong>robust, scalable, and highly available</strong> orchestration layer — from the API surface down to the on-demand compute and monitoring — that reliably connects the engine to the applications and clients that depend on it.</p><p>Technologies: python, fastapi, kubernetes, aws, cpp, docker, rds, sqs, argo, pgbouncer, grafana, react</p><ul></ul></main></div></div>
+  </body>
+</html>

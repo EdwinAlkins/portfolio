@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>Forme Studio - William Nauroy</title>
+    <meta name="description" content="A browser extension (Chrome &amp; Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/forme-studio/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/forme-studio/" />
+    <meta property="og:title" content="Forme Studio - William Nauroy" />
+    <meta property="og:description" content="A browser extension (Chrome &amp; Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension." />
+    <meta property="og:image" content="https://edwinalkins.github.io/portfolio/logov2_512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Forme Studio","description":"A browser extension (Chrome & Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension.","url":"https://edwinalkins.github.io/portfolio/project/forme-studio/","keywords":"Browser Extension, Fashion, AI, Virtual Try-On, Privacy, Local-First, typescript, react, wxt, indexeddb, openai, comfyui, zod, vitest, playwright","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>Forme Studio</h1><p>A browser extension (Chrome &amp; Firefox) to capture clothes from online shops, build outfits and generate virtual try-ons, through GPT or a ComfyUI pipeline, without leaving the extension.</p><p><strong>Forme Studio</strong> is a browser extension that turns any online shop into a personal wardrobe. With an eyedropper, you click a product image on a shop page and the piece is saved to a local catalog. Its category (top, bottom, jacket, shoes, dress, accessory) is detected automatically from the page itself: JSON-LD, title, breadcrumb and URL. When the signals are ambiguous, the extension asks instead of guessing.</p><p>Pieces are combined into <strong>outfits</strong>, with one piece per slot and as many accessories as you like. For each outfit, the extension builds a <strong>try-on request</strong> from a full-length reference photo of the user, optional face close-up and profile shots, a captioned outfit board in HD and a generated prompt. A <strong>backend</strong> sends that request to the <strong>GPT image API</strong>, and the result comes back straight into the extension, so the user never has to open ChatGPT. A second engine runs the same request through a <strong>ComfyUI</strong> pipeline, so you can compare the two side by side on fidelity, rendering quality and cost. Every result is saved to the outfit's history, and outfits are locked into revisions so earlier results are never lost.</p><p>The wardrobe and photos stay in the browser in <strong>IndexedDB</strong>. Generation requests go through the backend, which acts as a <strong>stateless relay</strong>: it forwards them to the engines and stores nothing, neither images nor prompts nor results. Built with <strong>WXT</strong>, <strong>React</strong> and <strong>TypeScript</strong> on Manifest V3 for both Chrome and Firefox. It uses <strong>Zod</strong> for validation and <strong>fflate</strong> for export and backup, and is tested with <strong>Vitest</strong> and <strong>Playwright</strong>.</p><p>Technologies: typescript, react, wxt, indexeddb, openai, comfyui, zod, vitest, playwright</p><ul></ul></main></div></div>
+  </body>
+</html>

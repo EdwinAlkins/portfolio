@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>FastAPI Hexagonal - William Nauroy</title>
+    <meta name="description" content="A runnable reference for building FastAPI apps with hexagonal architecture and tactical DDD — architecture rules enforced by the build, three levels of tests, and a full path from Docker Compose to Kubernetes, with a 15-chapter course." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/fastapi-hexagonal/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/fastapi-hexagonal/" />
+    <meta property="og:title" content="FastAPI Hexagonal - William Nauroy" />
+    <meta property="og:description" content="A runnable reference for building FastAPI apps with hexagonal architecture and tactical DDD — architecture rules enforced by the build, three levels of tests, and a full path from Docker Compose to Kubernetes, with a 15-chapter course." />
+    <meta property="og:image" content="https://edwinalkins.github.io/portfolio/logov2_512.png" />
+    <meta name="twitter:card" content="summary" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"FastAPI Hexagonal","description":"A runnable reference for building FastAPI apps with hexagonal architecture and tactical DDD — architecture rules enforced by the build, three levels of tests, and a full path from Docker Compose to Kubernetes, with a 15-chapter course.","url":"https://edwinalkins.github.io/portfolio/project/fastapi-hexagonal/","codeRepository":"https://github.com/EdwinAlkins/fastapi-hexagonal","keywords":"Architecture, DDD, Clean Code, Testing, Kubernetes, python, fastapi, sqlalchemy, postgresql, pgbouncer, valkey, rabbitmq, preact, typescript, docker, kubernetes, prometheus","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>FastAPI Hexagonal</h1><p>A runnable reference for building FastAPI apps with hexagonal architecture and tactical DDD — architecture rules enforced by the build, three levels of tests, and a full path from Docker Compose to Kubernetes, with a 15-chapter course.</p><p><strong>FastAPI Hexagonal</strong> is a reference repository: a real, runnable application built to show <strong>how</strong> a FastAPI project should be structured, tested and deployed, not just described in a diagram. The domain, a task manager, is deliberately simple. The point is the architecture around it.</p><p>The backend follows a <strong>hexagonal architecture (ports &amp; adapters)</strong> with <strong>tactical DDD</strong>: self-validating value objects, invariants inside entities, UUIDv7 identities generated by the domain, and aggregates that reference each other by ID. The domain has <strong>no framework and no I/O</strong>. The same use cases are driven by three adapters (<strong>HTTP API</strong>, <strong>CLI</strong> and a <strong>RabbitMQ worker</strong>), which proves the isolation holds in practice. Business errors map to 404/409/422, while unavailable dependencies return 503.</p><p>The dependency rule is <strong>enforced, not just documented</strong>: two <strong>import-linter</strong> contracts analyse the real import graph, so adding `sqlalchemy` to a domain entity <strong>breaks the build</strong>. Around it, the craftsmanship safety nets include <strong>ruff</strong>, <strong>strict mypy</strong>, <strong>pre-commit</strong> hooks and <strong>three levels of tests</strong>: pure domain, use cases over test doubles, and integration against disposable PostgreSQL and Valkey with <strong>testcontainers</strong>.</p><p>The stack is <strong>Python 3.14</strong>, <strong>FastAPI</strong>, <strong>SQLAlchemy 2</strong> async, <strong>PostgreSQL</strong> behind <strong>PgBouncer</strong>, <strong>Valkey</strong> for caching, <strong>RabbitMQ</strong> for events and <strong>Prometheus</strong> metrics, with a <strong>Preact</strong> + TypeScript front-end. Deployment goes past `docker compose up` to a <strong>Kubernetes</strong> cluster on <strong>Kind</strong>: <strong>CloudNativePG</strong> with 3 instances, the RabbitMQ operator with a dead-letter queue, <strong>HPA</strong>, <strong>NetworkPolicies</strong> and hardened pod security contexts.</p><p>A <strong>15-chapter course</strong>, each chapter anchored in the code, walks through the whole approach, including <strong>when not to use it</strong>.</p><p>Technologies: python, fastapi, sqlalchemy, postgresql, pgbouncer, valkey, rabbitmq, preact, typescript, docker, kubernetes, prometheus</p><ul><li><a href="https://github.com/EdwinAlkins/fastapi-hexagonal">github: https://github.com/EdwinAlkins/fastapi-hexagonal</a></li><li><a href="https://edwinalkins.github.io/fastapi-hexagonal/">documentation: https://edwinalkins.github.io/fastapi-hexagonal/</a></li></ul></main></div></div>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>fastgrpc3 - William Nauroy</title>
+    <meta name="description" content="A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14× more calls per CPU core than grpc.aio." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/fastgrpc3/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/fastgrpc3/" />
+    <meta property="og:title" content="fastgrpc3 - William Nauroy" />
+    <meta property="og:description" content="A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14× more calls per CPU core than grpc.aio." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/EdwinAlkins/fastgrpc3/main/docs/assets/logo-with-text.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"fastgrpc3","description":"A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14× more calls per CPU core than grpc.aio.","url":"https://edwinalkins.github.io/portfolio/project/fastgrpc3/","codeRepository":"https://github.com/EdwinAlkins/fastgrpc3","image":"https://raw.githubusercontent.com/EdwinAlkins/fastgrpc3/main/docs/assets/logo-with-text.png","keywords":"Open Source, High Performance, Developer Experience, Python, Rust, gRPC, python, rust, grpc, tonic, tokio, pyo3, maturin, protobuf, pydantic, asyncio","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>fastgrpc3</h1><p>A FastAPI-like gRPC framework for Python, with an optimized Rust protobuf codec (protoruf) and an optional Rust (tonic) server transport that serves up to 14× more calls per CPU core than grpc.aio.</p><p><strong>fastgrpc3</strong> is a FastAPI-like gRPC framework for Python: services are plain `async` functions with Pydantic models, and the framework brings dependency injection, typed clients, rich errors, health checking, server reflection and interactive docs. Protobuf messages are encoded and decoded by [protoruf](https://github.com/EdwinAlkins/protoruf), a Rust library with an optimized codec that goes straight between protobuf bytes and Pydantic models — no `protoc`, no generated `_pb2` files.</p><p>The project comes with <strong>fastgrpc3-transport</strong>, a gRPC server transport written in Rust on tonic and tokio: HTTP/2, gRPC framing, TLS and flow control run in Rust, and the asyncio loop receives the calls by batches through a PyO3 bridge. Switching transport is one option (`fastgrpc3 run app:app --transport tonic`) — handlers, dependencies, middlewares and errors do not change, and the whole test suite runs on both transports.</p><p>Key points:</p><ul><li>Up to 14× more calls per CPU core than the same app on `grpc.aio`: 62,000 calls/s on one core, 13 µs of CPU per call, p99 latency 8× lower.</li><li>Optimized protobuf codec through protoruf: encoding 9× faster than fastgrpc2 and 55× faster than `google.protobuf` + Pydantic, validation included on decoding (or skipped for trusted data).</li><li>Two ways to write a contract: Pydantic models to `.proto` (field numbers pinned in a lock file, breaking changes caught in CI), or `.proto` files to generated models and typed clients that pass `mypy --strict`.</li><li>Full gRPC: the four kinds of call, deadlines and cancellation, metadata, standard `google.rpc` error details, TLS and mTLS, compression, health checking and reflection.</li><li>Production engineering on the Rust side: bounded queues and backpressure, admission control, graceful shutdown, profile-guided optimization, wheels for Linux, macOS and Windows.</li></ul><p>Both packages are open source and published on PyPI.</p><p>Technologies: python, rust, grpc, tonic, tokio, pyo3, maturin, protobuf, pydantic, asyncio</p><ul><li><a href="https://github.com/EdwinAlkins/fastgrpc3">github: https://github.com/EdwinAlkins/fastgrpc3</a></li><li><a href="https://github.com/EdwinAlkins/fastgrpc3-transport">github: https://github.com/EdwinAlkins/fastgrpc3-transport</a></li><li><a href="https://pypi.org/project/fastgrpc3">pypi: https://pypi.org/project/fastgrpc3</a></li><li><a href="https://pypi.org/project/fastgrpc3-transport">pypi: https://pypi.org/project/fastgrpc3-transport</a></li><li><a href="https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6">article: https://dev.to/edwinalkins/grpc-in-python-the-fastapi-way-models-in-models-out-39o6</a></li><li><a href="https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9">article: https://medium.com/@william.nauroy_21306/14-faster-grpc-in-python-with-the-handlers-still-in-python-d99e100e02b9</a></li></ul></main></div></div>
+  </body>
+</html>

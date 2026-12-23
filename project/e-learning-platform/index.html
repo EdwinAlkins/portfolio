@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>Cladèse - William Nauroy</title>
+    <meta name="description" content="Cladèse — a self-hosted e-learning platform with a built-in RAG assistant: host your video courses, pick up where you left off, take timestamped notes, and get answers grounded in the lessons themselves, with sources." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/e-learning-platform/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/e-learning-platform/" />
+    <meta property="og:title" content="Cladèse - William Nauroy" />
+    <meta property="og:description" content="Cladèse — a self-hosted e-learning platform with a built-in RAG assistant: host your video courses, pick up where you left off, take timestamped notes, and get answers grounded in the lessons themselves, with sources." />
+    <meta property="og:image" content="https://cdn.elearningindustry.com/wp-content/uploads/2022/01/shutterstock_1060195475.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareSourceCode","name":"Cladèse","description":"Cladèse — a self-hosted e-learning platform with a built-in RAG assistant: host your video courses, pick up where you left off, take timestamped notes, and get answers grounded in the lessons themselves, with sources.","url":"https://edwinalkins.github.io/portfolio/project/e-learning-platform/","codeRepository":"https://github.com/EdwinAlkins/e-learning","image":"https://cdn.elearningindustry.com/wp-content/uploads/2022/01/shutterstock_1060195475.jpg","keywords":"E-Learning, AI, Full-Stack, Education, Progress-Tracking, python, fastapi, nextjs, typescript, flutter, postgresql, rabbitmq, qdrant, whisper, docker","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>Cladèse</h1><p>Cladèse — a self-hosted e-learning platform with a built-in RAG assistant: host your video courses, pick up where you left off, take timestamped notes, and get answers grounded in the lessons themselves, with sources.</p><p><strong>Cladèse</strong> is a self-hosted e-learning platform for personal use or a small trusted team: courses, media and data all stay on your own infrastructure.</p><p>Courses are organised into <strong>courses → chapters → lessons</strong> (video or audio, with attached PDFs, slides, spreadsheets or Markdown). The catalogue shows each course's length, time watched and completion rate. The player <strong>resumes where you stopped</strong>, chains lessons across chapters, and streams media so you can jump anywhere without downloading the whole file. <strong>Timestamped Markdown notes</strong> sit next to the video: click one and playback jumps back to that moment. There is no account to create: a single <strong>identifier</strong> carries your progress and notes from one browser or phone to another.</p><p>A <strong>studio</strong> handles course creation, uploads and reordering, with automatic background conversion. An existing folder of courses can be imported in a single command.</p><p>The AI layer is a background pipeline. <strong>Whisper transcribes</strong> each lesson, and an LLM turns the transcript into a <strong>summary you can edit</strong> directly under the player. Transcripts, summaries and the text of attached documents are then <strong>embedded and indexed in Qdrant</strong>, which powers a <strong>RAG assistant</strong> for each course. A question is embedded, and the closest passages are retrieved <strong>only from the current course</strong>. The LLM is told to answer <strong>strictly from that context</strong> and to say so when the context isn't enough. Each answer comes with its <strong>sources</strong> (transcript, summary or document, with an excerpt), and one click opens the matching video or file. Indexing runs automatically after each transcription or summary. The model is your choice: <strong>fully local</strong> with LM Studio or Ollama and local embeddings, so no content ever leaves the machine, or any OpenAI-compatible provider.</p><p>The backend is built with <strong>Python</strong> and <strong>FastAPI</strong>, with <strong>PostgreSQL</strong>, <strong>RabbitMQ</strong> workers and <strong>Qdrant</strong> for vector search. The web front-end uses <strong>Next.js</strong>, and a <strong>Flutter</strong> app covers Android, iOS and Linux. Everything is deployed with <strong>Docker Compose</strong>.</p><p>Technologies: python, fastapi, nextjs, typescript, flutter, postgresql, rabbitmq, qdrant, whisper, docker</p><ul><li><a href="https://github.com/EdwinAlkins/e-learning">github: https://github.com/EdwinAlkins/e-learning</a></li><li><a href="https://edwinalkins.github.io/e-learning/index.html">documentation: https://edwinalkins.github.io/e-learning/index.html</a></li></ul></main></div></div>
+  </body>
+</html>

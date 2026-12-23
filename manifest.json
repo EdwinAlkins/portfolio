@@ -1,6 +1,6 @@
 {
-  "short_name": "Nauroy William",
-  "name": "Nauroy William - Portfolio",
+  "short_name": "William Nauroy",
+  "name": "William Nauroy - Portfolio",
   "icons": [
     {
       "src": "logov2.png",
@@ -27,5 +27,5 @@
   "display": "standalone",
   "theme_color": "#90cdf4",
   "background_color": "#030711",
-  "description": "Nauroy William - Portfolio. Discover my projects, skills, and professional experience."
+  "description": "William Nauroy - Portfolio. Discover my projects, skills, and professional experience."
 }

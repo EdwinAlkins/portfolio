@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>Weather Data Distribution Platform - William Nauroy</title>
+    <meta name="description" content="A low-latency weather data platform (sub-200ms) that ingests, processes, and distributes multi-source weather data — powering the weather layers and map visualizations of D-ICE's Tactics and SquidX routing software." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/weather-data-distribution-platform/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/weather-data-distribution-platform/" />
+    <meta property="og:title" content="Weather Data Distribution Platform - William Nauroy" />
+    <meta property="og:description" content="A low-latency weather data platform (sub-200ms) that ingests, processes, and distributes multi-source weather data — powering the weather layers and map visualizations of D-ICE's Tactics and SquidX routing software." />
+    <meta property="og:image" content="https://www.notre-environnement.gouv.fr/local/cache-vignettes/L1200xH630/1d104c6aba46e5323b70f2e943b530-4c512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"Weather Data Distribution Platform","description":"A low-latency weather data platform (sub-200ms) that ingests, processes, and distributes multi-source weather data — powering the weather layers and map visualizations of D-ICE's Tactics and SquidX routing software.","url":"https://edwinalkins.github.io/portfolio/project/weather-data-distribution-platform/","image":"https://www.notre-environnement.gouv.fr/local/cache-vignettes/L1200xH630/1d104c6aba46e5323b70f2e943b530-4c512.png","keywords":"Data Engineering, High-Performance, Caching, Real-Time, Weather, nodejs, kubernetes, etcd, docker, aws, dragonfly","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>Weather Data Distribution Platform</h1><p>A low-latency weather data platform (sub-200ms) that ingests, processes, and distributes multi-source weather data — powering the weather layers and map visualizations of D-ICE's Tactics and SquidX routing software.</p><p>This platform ingests, processes, and distributes weather data with very low latency, acting as D-ICE's in-house alternative to services like <strong>Windy</strong>. It feeds the weather layers and <strong>map-based visualizations</strong> of the <strong>Tactics</strong> and <strong>SquidX</strong> maritime routing software, giving navigators a fast, reliable view of current and forecast conditions.</p><p>To keep response times <strong>under 200ms</strong>, the platform combines a <strong>distributed cache</strong> (<strong>etcd</strong>) with <strong>in-memory caching</strong> powered by <strong>Dragonfly</strong> (a high-performance, Redis-compatible store) for ultra-fast redistribution. A <strong>predictive preloading</strong> mechanism analyzes usage patterns to load weather data into the cache before it is even requested. It also serves <strong>historical weather data</strong>, produced by a fleet of <strong>workers</strong> running orchestrated batch computations.</p><p>The entire platform is built in <strong>Node.js</strong> and runs on <strong>Kubernetes</strong> in the <strong>AWS</strong> cloud. A notable engineering decision shaped the project: C++ optimizations were initially planned but ultimately dropped — the overhead of bridging data between JavaScript and C++ cancelled out the raw compute gains, so a <strong>pure Node.js</strong> implementation proved both faster to build and fast enough in production.</p><p>Technologies: nodejs, kubernetes, etcd, docker, aws, dragonfly</p><ul></ul></main></div></div>
+  </body>
+</html>

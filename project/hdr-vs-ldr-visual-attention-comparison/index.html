@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" href="/portfolio/logov2.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="author" content="William Nauroy" />
+
+    <title>HDR vs LDR Visual Attention Comparison - William Nauroy</title>
+    <meta name="description" content="Projet de recherche comparant l'attention visuelle sur des images HDR et LDR à l'aide d'algorithmes d'IA pour déterminer quelle méthode de conversion préserve le mieux les patterns d'attention humaine." />
+    <link rel="canonical" href="https://edwinalkins.github.io/portfolio/project/hdr-vs-ldr-visual-attention-comparison/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="William Nauroy" />
+    <meta property="og:url" content="https://edwinalkins.github.io/portfolio/project/hdr-vs-ldr-visual-attention-comparison/" />
+    <meta property="og:title" content="HDR vs LDR Visual Attention Comparison - William Nauroy" />
+    <meta property="og:description" content="Projet de recherche comparant l'attention visuelle sur des images HDR et LDR à l'aide d'algorithmes d'IA pour déterminer quelle méthode de conversion préserve le mieux les patterns d'attention humaine." />
+    <meta property="og:image" content="https://pyimagesearch.com/wp-content/uploads/2020/11/keras_siamese_networks_header.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"CreativeWork","name":"HDR vs LDR Visual Attention Comparison","description":"Projet de recherche comparant l'attention visuelle sur des images HDR et LDR à l'aide d'algorithmes d'IA pour déterminer quelle méthode de conversion préserve le mieux les patterns d'attention humaine.","url":"https://edwinalkins.github.io/portfolio/project/hdr-vs-ldr-visual-attention-comparison/","image":"https://pyimagesearch.com/wp-content/uploads/2020/11/keras_siamese_networks_header.png","keywords":"Vision par Ordinateur, Deep Learning, HDR, Recherche, Attention Visuelle, python, tensorflow, keras, lstm","author":{"@type":"Person","@id":"https://edwinalkins.github.io/portfolio/#person","name":"William Nauroy","url":"https://edwinalkins.github.io/portfolio/","jobTitle":"Senior Software Engineer & Tech Lead","worksFor":{"@type":"Organization","name":"Lengow","url":"https://www.lengow.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Polytech Nantes"},"sameAs":["https://github.com/EdwinAlkins","https://www.linkedin.com/in/william-nauroy","https://dev.to/edwinalkins","https://medium.com/@william.nauroy_21306"]}}</script>
+
+    <!-- Google -->
+    <meta name="google-site-verification" content="P8_q5m3CQFlDe184FcNYOAyA1Mddt9Jkh3AhzLzw1QU" />
+
+    <link rel="apple-touch-icon" href="/portfolio/logov2.png" />
+    <link rel="manifest" href="/portfolio/manifest.json" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Single Page Apps for GitHub Pages — restaure l'URL encodée par 404.html avant le démarrage de React -->
+    <script type="text/javascript">
+      (function (l) {
+        if (l.search[1] === '/') {
+          var decoded = l.search.slice(1).split('&').map(function (s) {
+            return s.replace(/~and~/g, '&');
+          }).join('?');
+          window.history.replaceState(null, null,
+            l.pathname.slice(0, -1) + decoded + l.hash
+          );
+        }
+      }(window.location));
+    </script>
+    <style>.prerendered{color:#e1e7ef;max-width:1000px;margin:0 auto;padding:2rem;line-height:1.6}.prerendered a{color:#90cdf4}</style>
+    <script type="module" crossorigin src="/portfolio/assets/index-CHV0Mlsd.js"></script>
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/rolldown-runtime-Dl_DZoUm.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/analytics-ytHH5ywA.js">
+    <link rel="modulepreload" crossorigin href="/portfolio/assets/react-vendor-B9uCyMbz.js">
+    <link rel="stylesheet" crossorigin href="/portfolio/assets/index-DRUOQxLT.css">
+  </head>
+  <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <div id="root"><div class="prerendered"><nav><a href="/portfolio/">Home</a> · <a href="/portfolio/about/">About</a> · <a href="/portfolio/experience/">Experience</a> · <a href="/portfolio/projects/">Projects</a> · <a href="/portfolio/articles/">Articles</a> · <a href="/portfolio/privacy/">Privacy Policy</a></nav><main><h1>HDR vs LDR Visual Attention Comparison</h1><p>Projet de recherche comparant l'attention visuelle sur des images HDR et LDR à l'aide d'algorithmes d'IA pour déterminer quelle méthode de conversion préserve le mieux les patterns d'attention humaine.</p><p>Ce projet de recherche, mené dans le cadre d'études à Polytech, avait pour but de comparer différentes méthodes pour convertir des images très lumineuses (HDR) en images classiques (LDR), tout en conservant la façon dont l'œil humain est attiré par certains éléments de l'image originale.Pour y parvenir, une intelligence artificielle a été entraînée pour apprendre à reconnaître les zones qui attirent le regard sur une image HDR. Cette IA utilisait trois techniques principales :</p><ul><li>Un système de comparaison (réseau siamois) pour évaluer les différences entre les images.</li><li>Une méthode d'apprentissage appelée triplet loss, qui permet à l'IA de distinguer plus finement les similitudes et les différences entre trois images à la fois (une image de référence, une image similaire, et une image différente), afin d'affiner ses prédictions.</li><li>Une mémoire des séquences (couches LSTM) pour analyser comment le regard se déplace dans le temps sur une image.</li></ul><p>L'originalité de ce travail réside dans le fait d'avoir combiné ces techniques pour la première fois, en intégrant des données sur le mouvement du regard (données temporelles) dans l'analyse. Grâce à cette méthode, il a été possible de déterminer quels algorithmes de conversion préservent le mieux la perception naturelle de l'image, c'est-à-dire ceux qui gardent une apparence la plus proche de ce que l'œil humain voit et retient.</p><p>Technologies: python, tensorflow, keras, lstm</p><ul></ul></main></div></div>
+  </body>
+</html>

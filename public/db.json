@@ -745,6 +745,42 @@
       "releaseDate": "2026-10-25",
       "status": "Beta",
       "experienceId": -1
+    },
+    {
+      "id": 20,
+      "order": 20,
+      "title": "Zveno",
+      "slug": "zveno",
+      "shortDescription": "A local-first AI meeting notebook for Linux. It takes your notes, transcribes the meeting and drafts a summary, all on your own computer.",
+      "longDescription": "**Zveno** transcribes and summarizes your meetings entirely on your own **Linux** computer: by default, no audio, transcript or note is sent to the cloud. It is an open source desktop app built in **Rust**, with **Whisper** for speech-to-text and a local **LLM** for summaries.\n\n**Every summary can be checked.** Key points, decisions, actions and open questions each link back to their source passage, and you accept, edit or dismiss the suggested items.\n\nWhat you can do with it:\n\n- **Take notes** in a Markdown editor that works without audio, AI or a network\n- **Transcribe** your microphone and the computer's sound, in English or French\n- **Ask questions** about one meeting or all of them, or catch up on the last few minutes\n- **Search** across notes and transcripts, and export to Markdown\n- **Get reminders** before meetings from **Google Calendar**\n\n**Under the hood**, the interface is native (**egui**), transcription runs on **whisper.cpp**, summaries on **llama.cpp** with a **Qwen** model, and data is stored in **SQLite**. **Vulkan** acceleration is optional, and so is any **OpenAI-compatible API**, used only after explicit consent. The business rules are isolated from the interface, the database and the AI provider. Zveno is in early alpha, licensed under **AGPL-3.0** and packaged as a .deb through **GitHub Actions**.",
+      "capsuleImage": "/portfolio/projects/zveno/summary.png",
+      "images": [
+        "/portfolio/projects/zveno/summary.png",
+        "/portfolio/projects/zveno/review.png"
+      ],
+      "technologies": [
+        "rust",
+        "egui",
+        "whisper",
+        "llama.cpp",
+        "sqlite",
+        "vulkan"
+      ],
+      "tags": [
+        "AI",
+        "Desktop",
+        "Local-First",
+        "Privacy",
+        "Rust",
+        "Open Source"
+      ],
+      "category": "Desktop Application",
+      "releaseDate": "2026-12-22",
+      "status": "Beta",
+      "links": {
+        "github": "https://github.com/EdwinAlkins/zveno"
+      },
+      "experienceId": -1
     }
   ]
 }
